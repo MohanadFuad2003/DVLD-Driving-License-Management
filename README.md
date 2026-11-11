@@ -1,7 +1,7 @@
 <h1 align="center">🚗 DVLD – Driving & Vehicle License Department</h1>
 
 <p align="center">
-  A Windows desktop system for managing people, users and driving license applications, built with a clean three-tier design.
+  A Windows desktop system that covers the full driving license lifecycle, built with a clean three-tier design.
 </p>
 
 <p align="center">
@@ -15,22 +15,14 @@
 
 ## ✨ Features
 
-- 🔑 **Login** with the current user kept for the whole session
+- 🔑 **Login and users**: sign in, manage users, link a user to a person, change password
 - 🧑 **People management**: add, edit, delete, find and filter people, with input validation
-- 👤 **User management**: add, edit, delete and search users, link a user to a person, change password
-- 🧾 **Application types**: view and edit application titles and fees
-- 🧪 **Test types**: view and edit vision, written and street test details and fees
-- 📝 **Local driving license applications**: create and update applications for a license class
+- 🧾 **Applications**: local driving license applications, application types and fees
+- 🧪 **Tests**: vision, written and street tests with appointments, results and retakes
+- 🪪 **Licenses**: issue, renew and replace licenses, plus international licenses
+- 🚫 **Detain and release**: detain a license and release it after paying the fine
 
-## 🗺️ Roadmap
-
-- [x] People, users and login
-- [x] Application types and test types
-- [x] Local driving license applications
-- [ ] Test appointments and results (vision, written, street)
-- [ ] Issue a driving license after passing all tests
-- [ ] Renew, replace and international licenses
-- [ ] Detain and release licenses
+> 📁 This repository contains the core modules: people, users, application types, test types and local driving license applications.
 
 ## 🧱 Architecture
 
