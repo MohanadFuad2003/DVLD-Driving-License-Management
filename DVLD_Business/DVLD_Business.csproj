@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8B7A7DF8-68FB-48C9-AF1F-B8CE10899A37}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DVLD_Business</RootNamespace>
+    <AssemblyName>DVLD_Business</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+    <Compile Include="BusinessLocalDrivingLicenseApplications\clsLocalDrivingLicenseApplications.cs" />
+    <Compile Include="BusinessTestTypes\clsTestTypes.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessApplcationTypes\clsManageTypes.cs" />
+    <Compile Include="BusinessCountries\clsGetAllCountries.cs" />
+    <Compile Include="BusinessLogin\clsLogin.cs" />
+    <Compile Include="BusinessUsers\clsAddNewUser.cs" />
+    <Compile Include="BusinessUsers\clsDeleteUser.cs" />
+    <Compile Include="BusinessUsers\clsGetAllUsers.cs" />
+    <Compile Include="BusinessUsers\clsGetUserByID.cs" />
+    <Compile Include="BusinessUsers\clsSearchUsers.cs" />
+    <Compile Include="BusinessUsers\clsUpdateUsersBussines.cs" />
+    <Compile Include="BusinessUsers\clsUserPassword.cs" />
+    <Compile Include="BusinessUsers\clsUserPersonLink.cs" />
+    <Compile Include="BusinessPersons\clsAddNewPerson.cs" />
+    <Compile Include="BusinessPersons\clsDeletePerson.cs" />
+    <Compile Include="BusinessPersons\clsFindPerson.cs" />
+    <Compile Include="BusinessPersons\clsGetAllPeopleByFilter.cs" />
+    <Compile Include="BusinessPersons\clsGetAllPersons.cs" />
+    <Compile Include="BusinessPersons\clsPersonValidation.cs" />
+    <Compile Include="BusinessPersons\clsUpdateAndGetByIdPerson.cs" />
+    <Compile Include="BussinessLicenseClasses\clsLicensessClasses.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DVLD_DataAccsess\DVLD_DataAccsess.csproj">
+      <Project>{ea9afe5d-78a5-40b1-93e8-35b567c96811}</Project>
+      <Name>DVLD_DataAccsess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DVLD_Domain\DVLD_Domain.csproj">
+      <Project>{6045009d-85d6-4de9-ad94-470058361c96}</Project>
+      <Name>DVLD_Domain</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
