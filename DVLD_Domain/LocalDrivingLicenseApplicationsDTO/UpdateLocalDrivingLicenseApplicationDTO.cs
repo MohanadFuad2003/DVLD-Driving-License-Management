@@ -1,4 +1,4 @@
-namespace DVLD_Domain.LocalDrivingLicenseApplicationsDTO
+﻿namespace DVLD_Domain.LocalDrivingLicenseApplicationsDTO
 {
     public class UpdateLocalDrivingLicenseApplicationDTO
     {

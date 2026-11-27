@@ -1,61 +1,103 @@
 <h1 align="center">🚗 DVLD – Driving & Vehicle License Department</h1>
 
 <p align="center">
-  A Windows desktop system that covers the full driving license lifecycle, built with a clean three-tier design.
+  A Windows desktop system that manages driving licenses: from the first application to renewal, replacement, detention and international licenses.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET Framework 4.8">
   <img src="https://img.shields.io/badge/UI-Windows%20Forms-0078D4?style=for-the-badge" alt="Windows Forms">
-  <img src="https://img.shields.io/badge/Data-ADO.NET-5C2D91?style=for-the-badge" alt="ADO.NET">
+  <img src="https://img.shields.io/badge/Data-Dapper-5C2D91?style=for-the-badge" alt="Dapper">
   <img src="https://img.shields.io/badge/SQL%20Server-Stored%20Procedures-CC2927?style=for-the-badge" alt="SQL Server">
 </p>
 
 ---
 
-## ✨ Features
+## 💡 The idea
 
-- 🔑 **Login and users**: sign in, manage users, link a user to a person, change password
-- 🧑 **People management**: add, edit, delete, find and filter people, with input validation
-- 🧾 **Applications**: local driving license applications, application types and fees
-- 🧪 **Tests**: vision, written and street tests with appointments, results and retakes
-- 🪪 **Licenses**: issue, renew and replace licenses, plus international licenses
-- 🚫 **Detain and release**: detain a license and release it after paying the fine
+A person comes to the department to get a driving license. The employee opens an application for the license class the person wants and collects the fees. The person then has to pass three tests in order: **vision**, **written** and **street**. When the three tests are passed, the license is issued and the person becomes a driver in the system.
 
-> 📁 This repository contains the core modules: people, users, application types, test types and local driving license applications.
+After that, the same system handles everything that can happen to the license: renewing it when it expires, replacing it when it is lost or damaged, detaining it for a violation and releasing it after the fine is paid, and issuing an international license.
+
+## 🔄 How a license is issued
+
+```mermaid
+flowchart LR
+    A[Person] --> B[Application<br/>license class + fees]
+    B --> C[Vision test]
+    C --> D[Written test]
+    D --> E[Street test]
+    E --> F[License issued]
+    F --> G[Person becomes a driver]
+```
+
+Every test has an appointment and a fee. A failed test can be taken again with a new appointment and a retake fee.
+
+## 🧾 Services
+
+| Service | What it does |
+|---|---|
+| New local license | The first license of a class, after passing the three tests |
+| Retake test | A new appointment after failing a test |
+| Renew license | A new license for an expired one, after a new vision test |
+| Replace lost license | A new copy of the license with the same expiry date |
+| Replace damaged license | A new copy of the license with the same expiry date |
+| Release detained license | The fine is paid and the license is given back |
+| International license | For drivers with an active ordinary car license (class 3) |
+
+## 📏 Main rules
+
+- Every license class has a minimum age (18 or 21), a validity period and its own fees.
+- A person holds one license per class and cannot open two applications for the same class.
+- The tests are passed in order: vision, then written, then street.
+- A detained license cannot be renewed, replaced or used for an international license until it is released.
+- A new international license cancels the active one, and the old ones stay in the history.
+- Every application, test and license keeps the user who created it and the date.
+
+## 🗂️ Management
+
+- **People** and **users**: add, edit, delete and search. A user account can be frozen, and users change their own password.
+- **Drivers** and the **license history** of each person (local and international).
+- **Applications**: search by application number or national number, and filter by status.
+- **Settings**: the fees of the applications and the tests, and the age, validity and fees of each license class.
 
 ## 🧱 Architecture
 
 ```mermaid
 flowchart LR
-    A[WindowsForms_DVLD<br/>Presentation layer] --> B[DVLD_Business<br/>Business layer]
-    B --> C[DVLD_DataAccsess<br/>Data access layer]
-    C --> D[(SQL Server<br/>Stored Procedures)]
-    A -.-> E[DVLD_Domain<br/>Shared DTOs]
+    A[WindowsForms_DVLD<br/>Screens] --> B[DVLD_Business<br/>Checks]
+    B --> C[DVLD_DataAccsess<br/>Dapper]
+    C --> D[(SQL Server<br/>Stored procedures)]
+    A -.-> E[DVLD_Domain<br/>DTOs]
     B -.-> E
     C -.-> E
 ```
 
-| Project | Responsibility |
-|---|---|
-| `WindowsForms_DVLD` | Presentation layer: forms and reusable user controls |
-| `DVLD_Business` | Business layer: validation and business rules |
-| `DVLD_DataAccsess` | Data access layer: a generic ADO.NET helper over stored procedures |
-| `DVLD_Domain` | DTOs and a generic response type shared by all layers |
+Each layer has one job:
+
+- The **screens** show the data and send what the user entered.
+- The **business layer** checks the input.
+- The **data layer** calls one stored procedure through Dapper.
+- The **stored procedure** applies the rules and returns `Success` or a clear message, which the screen shows as it is.
 
 ## 🛠️ Tech stack
 
 - **Language:** C#
 - **UI:** Windows Forms (.NET Framework 4.8)
-- **Data access:** ADO.NET with SQL Server stored procedures
+- **Database:** SQL Server (LocalDB) with stored procedures
+- **Data access:** Dapper
+- **Security:** passwords are saved as SHA-256 hashes, and every query uses parameters
 - **Tools:** Visual Studio, SQL Server Management Studio
 
 ## ▶️ Getting started
 
 1. Clone the repository.
-2. Create the DVLD database in SQL Server with its stored procedures.
-3. Update the connection string in the data access layer.
-4. Open the solution in Visual Studio, set `WindowsForms_DVLD` as the startup project and press **F5**.
+2. Run `Database/DVLD.sql` in SQL Server Management Studio. It creates the `DVLD` database with its tables, procedures and starting data.
+3. The connection string in `WindowsForms_DVLD/App.config` uses `(localdb)\MSSQLLocalDB`. Change it if you use another SQL Server.
+4. Open `DVLD.slnx` in Visual Studio 2022 (17.13 or later) and press **F5**. Visual Studio downloads Dapper automatically.
+5. Sign in with the demo user **admin** and the password **1234**.
+
+> People photos are saved in `Desktop\DVLD\PeopleImages`.
 
 ---
 

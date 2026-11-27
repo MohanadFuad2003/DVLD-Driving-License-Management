@@ -33,9 +33,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System">
-      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
-    </Reference>
+    <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,192 +44,6 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="FRM-LocalDrivingLicenseApplicationMenuScreen\frmIndexScreenLocalDrivingLicense.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-LocalDrivingLicenseApplicationMenuScreen\frmIndexScreenLocalDrivingLicense.Designer.cs">
-      <DependentUpon>frmIndexScreenLocalDrivingLicense.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-LOCALLISENCE\frmLocalLiscense.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-LOCALLISENCE\frmLocalLiscense.Designer.cs">
-      <DependentUpon>frmLocalLiscense.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-MANAGEAPPTYPES\frmEditApplicationType.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-MANAGEAPPTYPES\frmEditApplicationType.Designer.cs">
-      <DependentUpon>frmEditApplicationType.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-TESTTYPES\frmListTestTypes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-TESTTYPES\frmListTestTypes.Designer.cs">
-      <DependentUpon>frmListTestTypes.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-TESTTYPES\frmEditTestType.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-TESTTYPES\frmEditTestType.Designer.cs">
-      <DependentUpon>frmEditTestType.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-MANAGEAPPTYPES\frmManageAppTypes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-MANAGEAPPTYPES\frmManageAppTypes.Designer.cs">
-      <DependentUpon>frmManageAppTypes.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-PERSONS-FORM\frmAddEditPerson.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-PERSONS-FORM\frmAddEditPerson.Designer.cs">
-      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-USERS\frmAddEditUser.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-USERS\frmAddEditUser.Designer.cs">
-      <DependentUpon>frmAddEditUser.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-USERS\frmChangePassword.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-USERS\frmChangePassword.Designer.cs">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-USERS\frmListManageUsers.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-USERS\frmListManageUsers.Designer.cs">
-      <DependentUpon>frmListManageUsers.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-PERSONS-FORM\frmListPeople.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-PERSONS-FORM\frmListPeople.Designer.cs">
-      <DependentUpon>frmListPeople.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-LOGIN\frmLogin.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-LOGIN\frmLogin.Designer.cs">
-      <DependentUpon>frmLogin.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-PERSONS-FORM\frmShowPersonDetails.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-PERSONS-FORM\frmShowPersonDetails.Designer.cs">
-      <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FRM-USERS\frmShowUserDetails.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-USERS\frmShowUserDetails.Designer.cs">
-      <DependentUpon>frmShowUserDetails.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Global\clsGlobal.cs" />
-    <Compile Include="FRM-MAINSCREEN\MainFormScreen.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FRM-MAINSCREEN\MainFormScreen.Designer.cs">
-      <DependentUpon>MainFormScreen.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UserControls\ctrlPersonDetails.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\ctrlPersonDetails.Designer.cs">
-      <DependentUpon>ctrlPersonDetails.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\ctrlPersonDetailsWithFilter.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\ctrlPersonDetailsWithFilter.Designer.cs">
-      <DependentUpon>ctrlPersonDetailsWithFilter.cs</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\ctrlUserDetails.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="UserControls\ctrlUserDetails.Designer.cs">
-      <DependentUpon>ctrlUserDetails.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="FRM-LocalDrivingLicenseApplicationMenuScreen\frmIndexScreenLocalDrivingLicense.resx">
-      <DependentUpon>frmIndexScreenLocalDrivingLicense.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-LOCALLISENCE\frmLocalLiscense.resx">
-      <DependentUpon>frmLocalLiscense.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-MANAGEAPPTYPES\frmEditApplicationType.resx">
-      <DependentUpon>frmEditApplicationType.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-TESTTYPES\frmListTestTypes.resx">
-      <DependentUpon>frmListTestTypes.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-TESTTYPES\frmEditTestType.resx">
-      <DependentUpon>frmEditTestType.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-MANAGEAPPTYPES\frmManageAppTypes.resx">
-      <DependentUpon>frmManageAppTypes.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-PERSONS-FORM\frmAddEditPerson.resx">
-      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-USERS\frmAddEditUser.resx">
-      <DependentUpon>frmAddEditUser.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-USERS\frmChangePassword.resx">
-      <DependentUpon>frmChangePassword.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-USERS\frmListManageUsers.resx">
-      <DependentUpon>frmListManageUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-PERSONS-FORM\frmListPeople.resx">
-      <DependentUpon>frmListPeople.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-LOGIN\frmLogin.resx">
-      <DependentUpon>frmLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-PERSONS-FORM\frmShowPersonDetails.resx">
-      <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-USERS\frmShowUserDetails.resx">
-      <DependentUpon>frmShowUserDetails.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FRM-MAINSCREEN\MainFormScreen.resx">
-      <DependentUpon>MainFormScreen.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <SubType>Designer</SubType>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\ctrlPersonDetails.resx">
-      <DependentUpon>ctrlPersonDetails.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\ctrlPersonDetailsWithFilter.resx">
-      <DependentUpon>ctrlPersonDetailsWithFilter.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="UserControls\ctrlUserDetails.resx">
-      <DependentUpon>ctrlUserDetails.cs</DependentUpon>
-    </EmbeddedResource>
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -247,26 +59,297 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Resources\ManageTypes.png" />
+    <Compile Include="Applications\ctrlApplicationInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Applications\ctrlApplicationInfo.Designer.cs">
+      <DependentUpon>ctrlApplicationInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\frmListApplications.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\frmListApplications.Designer.cs">
+      <DependentUpon>frmListApplications.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Applications\frmShowApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Applications\frmShowApplication.Designer.cs">
+      <DependentUpon>frmShowApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicationTypes\frmEditApplicationType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApplicationTypes\frmEditApplicationType.Designer.cs">
+      <DependentUpon>frmEditApplicationType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicationTypes\frmListApplicationTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ApplicationTypes\frmListApplicationTypes.Designer.cs">
+      <DependentUpon>frmListApplicationTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ctrlSearchFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ctrlSearchFilter.Designer.cs">
+      <DependentUpon>ctrlSearchFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmDetainLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmDetainLicense.Designer.cs">
+      <DependentUpon>frmDetainLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmListDetainedLicenses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmListDetainedLicenses.Designer.cs">
+      <DependentUpon>frmListDetainedLicenses.cs</DependentUpon>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmReleaseDetainedLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DetainedLicenses\frmReleaseDetainedLicense.Designer.cs">
+      <DependentUpon>frmReleaseDetainedLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Drivers\frmListDrivers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Drivers\frmListDrivers.Designer.cs">
+      <DependentUpon>frmListDrivers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Global\clsGlobal.cs" />
+    <Compile Include="InternationalLicenses\frmIssueInternationalLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InternationalLicenses\frmIssueInternationalLicense.Designer.cs">
+      <DependentUpon>frmIssueInternationalLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InternationalLicenses\frmListInternationalLicenses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InternationalLicenses\frmListInternationalLicenses.Designer.cs">
+      <DependentUpon>frmListInternationalLicenses.cs</DependentUpon>
+    </Compile>
+    <Compile Include="InternationalLicenses\frmShowInternationalLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="InternationalLicenses\frmShowInternationalLicense.Designer.cs">
+      <DependentUpon>frmShowInternationalLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LicenseClasses\frmEditLicenseClass.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LicenseClasses\frmEditLicenseClass.Designer.cs">
+      <DependentUpon>frmEditLicenseClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LicenseClasses\frmListLicenseClasses.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LicenseClasses\frmListLicenseClasses.Designer.cs">
+      <DependentUpon>frmListLicenseClasses.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\ctrlLicenseCard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Licenses\ctrlLicenseCard.Designer.cs">
+      <DependentUpon>ctrlLicenseCard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\ctrlLicenseCardWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Licenses\ctrlLicenseCardWithFilter.Designer.cs">
+      <DependentUpon>ctrlLicenseCardWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\frmIssueLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\frmIssueLicense.Designer.cs">
+      <DependentUpon>frmIssueLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\frmLicenseHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\frmLicenseHistory.Designer.cs">
+      <DependentUpon>frmLicenseHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\frmRenewLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\frmRenewLicense.Designer.cs">
+      <DependentUpon>frmRenewLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\frmReplaceLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\frmReplaceLicense.Designer.cs">
+      <DependentUpon>frmReplaceLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Licenses\frmShowLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Licenses\frmShowLicense.Designer.cs">
+      <DependentUpon>frmShowLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalApplications\ctrlLocalApplicationInfo.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="LocalApplications\ctrlLocalApplicationInfo.Designer.cs">
+      <DependentUpon>ctrlLocalApplicationInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalApplications\frmAddEditLocalApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LocalApplications\frmAddEditLocalApplication.Designer.cs">
+      <DependentUpon>frmAddEditLocalApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalApplications\frmListLocalApplications.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LocalApplications\frmListLocalApplications.Designer.cs">
+      <DependentUpon>frmListLocalApplications.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LocalApplications\frmShowLocalApplication.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LocalApplications\frmShowLocalApplication.Designer.cs">
+      <DependentUpon>frmShowLocalApplication.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Main\frmMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main\frmMain.Designer.cs">
+      <DependentUpon>frmMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\ctrlPersonDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\ctrlPersonDetails.Designer.cs">
+      <DependentUpon>ctrlPersonDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\ctrlPersonDetailsWithFilter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="People\ctrlPersonDetailsWithFilter.Designer.cs">
+      <DependentUpon>ctrlPersonDetailsWithFilter.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\frmAddEditPerson.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\frmAddEditPerson.Designer.cs">
+      <DependentUpon>frmAddEditPerson.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\frmListPeople.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\frmListPeople.Designer.cs">
+      <DependentUpon>frmListPeople.cs</DependentUpon>
+    </Compile>
+    <Compile Include="People\frmShowPersonDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="People\frmShowPersonDetails.Designer.cs">
+      <DependentUpon>frmShowPersonDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Tests\frmScheduleTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\frmScheduleTest.Designer.cs">
+      <DependentUpon>frmScheduleTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\frmTakeTest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\frmTakeTest.Designer.cs">
+      <DependentUpon>frmTakeTest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Tests\frmTestAppointments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Tests\frmTestAppointments.Designer.cs">
+      <DependentUpon>frmTestAppointments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestTypes\frmEditTestType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestTypes\frmEditTestType.Designer.cs">
+      <DependentUpon>frmEditTestType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestTypes\frmListTestTypes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestTypes\frmListTestTypes.Designer.cs">
+      <DependentUpon>frmListTestTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\ctrlUserDetails.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Users\ctrlUserDetails.Designer.cs">
+      <DependentUpon>ctrlUserDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmAddEditUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmAddEditUser.Designer.cs">
+      <DependentUpon>frmAddEditUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmChangePassword.Designer.cs">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmListUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmListUsers.Designer.cs">
+      <DependentUpon>frmListUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Users\frmShowUserDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Users\frmShowUserDetails.Designer.cs">
+      <DependentUpon>frmShowUserDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Resources\DVLD_Dashboard_Illustration.png" />
-    <None Include="Resources\DVLD_Login_Illustration.png" />
-    <None Include="Resources\Icon_Applications_32.png" />
-    <None Include="Resources\Icon_People_32.png" />
-    <None Include="Resources\Icon_Drivers_32.png" />
-    <None Include="Resources\Icon_Users_32.png" />
     <None Include="Resources\Icon_Account_32.png" />
-    <None Include="Resources\Artwork_People_Management.png" />
-    <None Include="Resources\Artwork_Users_Management.png" />
-    <None Include="Resources\Icon_Change_Image.png" />
-    <None Include="Resources\Icon_Edit_Document.png" />
-    <None Include="Resources\Icon_Show_Details.png" />
-    <None Include="Resources\Icon_Delete.png" />
-    <None Include="Resources\Portrait_Male_Default.jpg" />
+    <None Include="Resources\Icon_Applications_32.png" />
+    <None Include="Resources\Icon_Drivers_32.png" />
+    <None Include="Resources\Icon_People_32.png" />
+    <None Include="Resources\Icon_Users_32.png" />
     <None Include="Resources\Portrait_Female_Default.jpg" />
+    <None Include="Resources\Portrait_Male_Default.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -1,13 +1,13 @@
-﻿
-namespace DVLD_Domain.UserDTO
+﻿namespace DVLD_Domain.UserDTO
 {
-    public class UpdateUserDTO : UserDTO
+    // The password is changed from its own screen.
+    // ActionByUserID is the logged in user: nobody can freeze his own account.
+    public class UpdateUserDTO
     {
         public int UserID { get; set; }
-
-        public UpdateUserDTO(int userID, int personID,string userName, string password, bool isActive)
-            : base(personID, userName, password, isActive)  {
-            UserID = userID;
-        }
+        public int PersonID { get; set; }
+        public string UserName { get; set; }
+        public bool IsActive { get; set; }
+        public int ActionByUserID { get; set; }
     }
 }

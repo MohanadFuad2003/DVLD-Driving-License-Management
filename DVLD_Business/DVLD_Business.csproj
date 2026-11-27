@@ -39,30 +39,6 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
-    <Compile Include="BusinessLocalDrivingLicenseApplications\clsLocalDrivingLicenseApplications.cs" />
-    <Compile Include="BusinessTestTypes\clsTestTypes.cs" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="BusinessApplcationTypes\clsManageTypes.cs" />
-    <Compile Include="BusinessCountries\clsGetAllCountries.cs" />
-    <Compile Include="BusinessLogin\clsLogin.cs" />
-    <Compile Include="BusinessUsers\clsAddNewUser.cs" />
-    <Compile Include="BusinessUsers\clsDeleteUser.cs" />
-    <Compile Include="BusinessUsers\clsGetAllUsers.cs" />
-    <Compile Include="BusinessUsers\clsGetUserByID.cs" />
-    <Compile Include="BusinessUsers\clsSearchUsers.cs" />
-    <Compile Include="BusinessUsers\clsUpdateUsersBussines.cs" />
-    <Compile Include="BusinessUsers\clsUserPassword.cs" />
-    <Compile Include="BusinessUsers\clsUserPersonLink.cs" />
-    <Compile Include="BusinessPersons\clsAddNewPerson.cs" />
-    <Compile Include="BusinessPersons\clsDeletePerson.cs" />
-    <Compile Include="BusinessPersons\clsFindPerson.cs" />
-    <Compile Include="BusinessPersons\clsGetAllPeopleByFilter.cs" />
-    <Compile Include="BusinessPersons\clsGetAllPersons.cs" />
-    <Compile Include="BusinessPersons\clsPersonValidation.cs" />
-    <Compile Include="BusinessPersons\clsUpdateAndGetByIdPerson.cs" />
-    <Compile Include="BussinessLicenseClasses\clsLicensessClasses.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DVLD_DataAccsess\DVLD_DataAccsess.csproj">
@@ -73,6 +49,22 @@
       <Project>{6045009d-85d6-4de9-ad94-470058361c96}</Project>
       <Name>DVLD_Domain</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BusinessApplications\clsApplications.cs" />
+    <Compile Include="BusinessApplicationTypes\clsApplicationTypes.cs" />
+    <Compile Include="BusinessCountries\clsCountries.cs" />
+    <Compile Include="BusinessDetainedLicenses\clsDetainedLicenses.cs" />
+    <Compile Include="BusinessDrivers\clsDrivers.cs" />
+    <Compile Include="BusinessInternationalLicenses\clsInternationalLicenses.cs" />
+    <Compile Include="BusinessLicenseClasses\clsLicenseClasses.cs" />
+    <Compile Include="BusinessLicenses\clsLicenses.cs" />
+    <Compile Include="BusinessLocalDrivingLicenseApplications\clsLocalDrivingLicenseApplications.cs" />
+    <Compile Include="BusinessPeople\clsPeople.cs" />
+    <Compile Include="BusinessTests\clsTests.cs" />
+    <Compile Include="BusinessTestTypes\clsTestTypes.cs" />
+    <Compile Include="BusinessUsers\clsUsers.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

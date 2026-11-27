@@ -9,9 +9,7 @@ namespace WindowsForms_DVLD
         static void Main()
         {
             Application.EnableVisualStyles();
-
             Application.SetCompatibleTextRenderingDefault(false);
-
             Application.Run(new frmLogin());
         }
     }
