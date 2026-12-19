@@ -3,7 +3,7 @@
     Creates the DVLD database: tables, views, functions, stored procedures and the starting data
     (countries, application types, license classes and test types).
 
-    Demo login:  admin / 1234
+    Before you run it: write a password for the first user in @AdminPassword (end of part 2).
 */
 IF DB_ID('DVLD') IS NULL
     CREATE DATABASE DVLD;
@@ -467,13 +467,15 @@ INSERT INTO dbo.TestTypes (TestTypeID, TestTypeTitle, TestTypeDescription, TestT
 SET IDENTITY_INSERT dbo.TestTypes OFF;
 GO
 
--- The demo admin: user name admin, password 1234 (saved as its SHA-256 hash, like the application does).
+-- The first user of the system. Write a password for it here before you run the script.
+DECLARE @AdminPassword NVARCHAR(50) = N'WRITE_A_PASSWORD_HERE';
+
 INSERT INTO dbo.People (NationalNo, FirstName, SecondName, ThirdName, LastName, DateOfBirth, Gendor, [Address], Phone, Email, NationalityCountryID, ImagePath)
 VALUES (N'A1', N'System', N'Admin', NULL, N'User', '1990-01-01', 0, N'Amman', N'0790000000', NULL,
         (SELECT CountryID FROM dbo.Countries WHERE CountryName = N'Jordan'), NULL);
 
 INSERT INTO dbo.Users (PersonID, UserName, [Password], IsActive)
-VALUES (SCOPE_IDENTITY(), N'admin', CONVERT(NVARCHAR(64), HASHBYTES('SHA2_256', N'1234'), 2), 1);
+VALUES (SCOPE_IDENTITY(), N'admin', CONVERT(NVARCHAR(64), HASHBYTES('SHA2_256', @AdminPassword), 2), 1);
 GO
 
 /* =========================================================

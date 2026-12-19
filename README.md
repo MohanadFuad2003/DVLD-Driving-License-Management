@@ -92,10 +92,10 @@ Each layer has one job:
 ## ▶️ Getting started
 
 1. Clone the repository.
-2. Run `Database/DVLD.sql` in SQL Server Management Studio. It creates the `DVLD` database with its tables, procedures and starting data.
+2. Open `Database/DVLD.sql` in SQL Server Management Studio, write a password for the first user in `@AdminPassword`, then run it. It creates the `DVLD` database with its tables, procedures and starting data.
 3. The connection string in `WindowsForms_DVLD/App.config` uses `(localdb)\MSSQLLocalDB`. Change it if you use another SQL Server.
 4. Open `DVLD.slnx` in Visual Studio 2022 (17.13 or later) and press **F5**. Visual Studio downloads Dapper automatically.
-5. Sign in with the demo user **admin** and the password **1234**.
+5. Sign in with the user name **admin** and the password you wrote in the script.
 
 > People photos are saved in `Desktop\DVLD\PeopleImages`.
 
