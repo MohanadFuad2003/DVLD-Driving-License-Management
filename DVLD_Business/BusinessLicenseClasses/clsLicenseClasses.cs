@@ -2,24 +2,25 @@
 using DVLD_Domain.LicenseClassesDTO;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessLicenseClasses
 {
     public static class clsLicenseClasses
     {
-        public static GenericResponse<List<LicenseClassDTO>> GetAll()
+        public static async Task<GenericResponse<List<LicenseClassDTO>>> GetAllAsync()
         {
-            return DataHelper.ExecuteList<LicenseClassDTO>("sp_GetAllLicenseClasses");
+            return await DataHelper.ExecuteListAsync<LicenseClassDTO>("sp_GetAllLicenseClasses");
         }
 
-        public static GenericResponse<LicenseClassDTO> GetByID(int licenseClassID)
+        public static async Task<GenericResponse<LicenseClassDTO>> GetByIDAsync(int licenseClassID)
         {
-            return DataHelper.ExecuteSingleRow<LicenseClassDTO>("sp_GetLicenseClassByID", licenseClassID);
+            return await DataHelper.ExecuteSingleRowAsync<LicenseClassDTO>("sp_GetLicenseClassByID", licenseClassID);
         }
 
-        public static GenericResponse<int> Update(UpdateLicenseClassDTO licenseClass)
+        public static async Task<GenericResponse<int>> UpdateAsync(UpdateLicenseClassDTO licenseClass)
         {
-            return DataHelper.ExecuteNonQuery("sp_UpdateLicenseClass", licenseClass);
+            return await DataHelper.ExecuteNonQueryAsync("sp_UpdateLicenseClass", licenseClass);
         }
     }
 }

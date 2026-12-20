@@ -62,6 +62,7 @@
             this.Name = "frmShowApplication";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Application Details";
+            this.Load += new System.EventHandler(this.frmShowApplication_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

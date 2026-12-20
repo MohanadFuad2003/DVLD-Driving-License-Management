@@ -62,6 +62,7 @@
             this.Name = "frmShowUserDetails";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "User Details";
+            this.Load += new System.EventHandler(this.frmShowUserDetails_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

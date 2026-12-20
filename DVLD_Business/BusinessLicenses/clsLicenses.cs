@@ -2,37 +2,38 @@
 using DVLD_Domain.LicensesDTO;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessLicenses
 {
     public static class clsLicenses
     {
-        public static GenericResponse<LicenseDetailsDTO> GetByID(int licenseID)
+        public static async Task<GenericResponse<LicenseDetailsDTO>> GetByIDAsync(int licenseID)
         {
-            return DataHelper.ExecuteSingleRow<LicenseDetailsDTO>("sp_GetLicenseByID", licenseID);
+            return await DataHelper.ExecuteSingleRowAsync<LicenseDetailsDTO>("sp_GetLicenseByID", licenseID);
         }
 
-        public static GenericResponse<List<LicenseListDTO>> GetPersonLicenses(int personID)
+        public static async Task<GenericResponse<List<LicenseListDTO>>> GetPersonLicensesAsync(int personID)
         {
-            return DataHelper.ExecuteList<LicenseListDTO>("sp_GetPersonLicenses", new { ID = personID });
+            return await DataHelper.ExecuteListAsync<LicenseListDTO>("sp_GetPersonLicenses", new { ID = personID });
         }
 
         // Issues the license of a passed application (first time or renew). Returns the new license ID.
-        public static GenericResponse<int> Issue(IssueLicenseDTO license)
+        public static async Task<GenericResponse<int>> IssueAsync(IssueLicenseDTO license)
         {
-            return DataHelper.ExecuteScalar<int>("sp_IssueDrivingLicense", license);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_IssueDrivingLicense", license);
         }
 
         // Returns the ID of the renew application, which needs the vision test.
-        public static GenericResponse<int> AddRenewApplication(LicenseServiceDTO service)
+        public static async Task<GenericResponse<int>> AddRenewApplicationAsync(LicenseServiceDTO service)
         {
-            return DataHelper.ExecuteScalar<int>("sp_AddRenewLicenseApplication", service);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_AddRenewLicenseApplication", service);
         }
 
         // Returns the new license ID.
-        public static GenericResponse<int> Replace(ReplaceLicenseDTO replacement)
+        public static async Task<GenericResponse<int>> ReplaceAsync(ReplaceLicenseDTO replacement)
         {
-            return DataHelper.ExecuteScalar<int>("sp_ReplaceLicense", replacement);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_ReplaceLicense", replacement);
         }
     }
 }

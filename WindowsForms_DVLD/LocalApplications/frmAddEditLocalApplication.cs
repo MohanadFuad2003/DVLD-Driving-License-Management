@@ -4,6 +4,7 @@ using DVLD_Business.BusinessLocalDrivingLicenseApplications;
 using DVLD_Domain.ApplicationTypesDTO;
 using DVLD_Domain.LocalDrivingLicenseApplicationsDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -19,9 +20,11 @@ namespace WindowsForms_DVLD
             _localDrivingLicenseApplicationID = localDrivingLicenseApplicationID;
         }
 
-        private void frmAddEditLocalApplication_Load(object sender, EventArgs e)
+        private async void frmAddEditLocalApplication_Load(object sender, EventArgs e)
         {
-            var classes = clsLicenseClasses.GetAll();
+            btnSave.Enabled = false;
+
+            var classes = await clsLicenseClasses.GetAllAsync();
             if (!clsGlobal.IsSuccess(classes))
                 return;
 
@@ -30,14 +33,16 @@ namespace WindowsForms_DVLD
             cmbLicenseClass.DataSource = classes.Data;
 
             if (_localDrivingLicenseApplicationID == -1)
-                ShowNewApplication();
+                await ShowNewApplicationAsync();
             else
-                LoadApplication();
+                await LoadApplicationAsync();
+
+            btnSave.Enabled = true;
         }
 
-        private void ShowNewApplication()
+        private async Task ShowNewApplicationAsync()
         {
-            var fees = clsApplicationTypes.GetByID(enApplicationType.NewLocalLicense);
+            var fees = await clsApplicationTypes.GetByIDAsync(enApplicationType.NewLocalLicense);
             if (clsGlobal.IsSuccess(fees))
                 lblFees.Text = fees.Data.ApplicationFees.ToString("0.00");
 
@@ -46,9 +51,9 @@ namespace WindowsForms_DVLD
             cmbLicenseClass.SelectedValue = 3;
         }
 
-        private void LoadApplication()
+        private async Task LoadApplicationAsync()
         {
-            var response = clsLocalDrivingLicenseApplications.GetByID(_localDrivingLicenseApplicationID);
+            var response = await clsLocalDrivingLicenseApplications.GetByIDAsync(_localDrivingLicenseApplicationID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();
@@ -56,7 +61,7 @@ namespace WindowsForms_DVLD
             }
 
             LocalDrivingLicenseApplicationDetailsDTO application = response.Data;
-            ctrlPersonFilter.LoadPerson(application.ApplicantPersonID);
+            await ctrlPersonFilter.LoadPersonAsync(application.ApplicantPersonID);
             cmbLicenseClass.SelectedValue = application.LicenseClassID;
             lblApplicationDate.Text = application.ApplicationDate.ToString(clsGlobal.DateFormat);
             lblFees.Text = application.PaidFees.ToString("0.00");
@@ -71,7 +76,7 @@ namespace WindowsForms_DVLD
             ctrlPersonFilter.DisableFilter();
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (ctrlPersonFilter.PersonID == 0)
             {
@@ -81,12 +86,14 @@ namespace WindowsForms_DVLD
 
             if (_localDrivingLicenseApplicationID == -1)
             {
-                var response = clsLocalDrivingLicenseApplications.Add(new AddLocalDrivingLicenseApplicationDTO
+                Enabled = false;
+                var response = await clsLocalDrivingLicenseApplications.AddAsync(new AddLocalDrivingLicenseApplicationDTO
                 {
                     ApplicantPersonID = ctrlPersonFilter.PersonID,
                     LicenseClassID = (int)cmbLicenseClass.SelectedValue,
                     CreatedByUserID = clsGlobal.CurrentUserID
                 });
+                Enabled = true;
 
                 if (!clsGlobal.IsSuccess(response))
                     return;
@@ -96,11 +103,13 @@ namespace WindowsForms_DVLD
             }
             else
             {
-                var response = clsLocalDrivingLicenseApplications.Update(new UpdateLocalDrivingLicenseApplicationDTO
+                Enabled = false;
+                var response = await clsLocalDrivingLicenseApplications.UpdateAsync(new UpdateLocalDrivingLicenseApplicationDTO
                 {
                     LocalDrivingLicenseApplicationID = _localDrivingLicenseApplicationID,
                     LicenseClassID = (int)cmbLicenseClass.SelectedValue
                 });
+                Enabled = true;
 
                 if (!clsGlobal.IsSuccess(response))
                     return;

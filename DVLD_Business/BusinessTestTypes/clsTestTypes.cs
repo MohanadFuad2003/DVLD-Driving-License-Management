@@ -2,24 +2,25 @@
 using DVLD_Domain.Responses;
 using DVLD_Domain.TestTypesDTO;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessTestTypes
 {
     public static class clsTestTypes
     {
-        public static GenericResponse<List<TestTypeDTO>> GetAll()
+        public static async Task<GenericResponse<List<TestTypeDTO>>> GetAllAsync()
         {
-            return DataHelper.ExecuteList<TestTypeDTO>("sp_GetAllTestTypes");
+            return await DataHelper.ExecuteListAsync<TestTypeDTO>("sp_GetAllTestTypes");
         }
 
-        public static GenericResponse<TestTypeDTO> GetByID(int testTypeID)
+        public static async Task<GenericResponse<TestTypeDTO>> GetByIDAsync(int testTypeID)
         {
-            return DataHelper.ExecuteSingleRow<TestTypeDTO>("sp_GetTestTypeByID", testTypeID);
+            return await DataHelper.ExecuteSingleRowAsync<TestTypeDTO>("sp_GetTestTypeByID", testTypeID);
         }
 
-        public static GenericResponse<int> Update(UpdateTestTypeDTO type)
+        public static async Task<GenericResponse<int>> UpdateAsync(UpdateTestTypeDTO type)
         {
-            return DataHelper.ExecuteNonQuery("sp_UpdateTestType", type);
+            return await DataHelper.ExecuteNonQueryAsync("sp_UpdateTestType", type);
         }
     }
 }

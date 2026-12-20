@@ -62,6 +62,7 @@
             this.Name = "frmShowLicense";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "License Info";
+            this.Load += new System.EventHandler(this.frmShowLicense_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

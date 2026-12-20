@@ -1,5 +1,6 @@
 ﻿using DVLD_Business.BusinessLicenses;
 using DVLD_Domain.LicensesDTO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -14,9 +15,9 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        public bool LoadLicense(int licenseID)
+        public async Task<bool> LoadLicenseAsync(int licenseID)
         {
-            var response = clsLicenses.GetByID(licenseID);
+            var response = await clsLicenses.GetByIDAsync(licenseID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Clear();

@@ -479,14 +479,10 @@ VALUES (SCOPE_IDENTITY(), N'admin', CONVERT(NVARCHAR(64), HASHBYTES('SHA2_256', 
 GO
 
 /* =========================================================
-   3) VIEWS, FUNCTIONS AND STORED PROCEDURES
-   ========================================================= */
-
-/* =========================================================
    3) VIEWS AND FUNCTIONS
    ========================================================= */
 
-CREATE   VIEW dbo.People_View
+CREATE VIEW dbo.People_View
 AS
     SELECT
         PersonID,
@@ -558,7 +554,7 @@ END;
 GO
 
 -- A renewal needs the vision test only, a new license needs the three tests.
-CREATE   FUNCTION dbo.fn_RequiredTestCount (@ApplicationTypeID INT)
+CREATE FUNCTION dbo.fn_RequiredTestCount (@ApplicationTypeID INT)
 RETURNS INT
 AS
 BEGIN
@@ -567,7 +563,7 @@ END;
 GO
 
 -- Number of tests of this type already taken before the appointment (passed or failed).
-CREATE   FUNCTION dbo.fn_TestTrialCount (@LocalDrivingLicenseApplicationID INT, @TestTypeID INT, @BeforeAppointmentID INT)
+CREATE FUNCTION dbo.fn_TestTrialCount (@LocalDrivingLicenseApplicationID INT, @TestTypeID INT, @BeforeAppointmentID INT)
 RETURNS INT
 AS
 BEGIN
@@ -584,7 +580,7 @@ END;
 GO
 
 -- The rules of a new or edited local license application. Returns NULL when they are met.
-CREATE   FUNCTION dbo.fn_ValidateLocalApplication
+CREATE FUNCTION dbo.fn_ValidateLocalApplication
 (
     @ApplicantPersonID INT,
     @LicenseClassID INT,
@@ -622,8 +618,12 @@ BEGIN
 END;
 GO
 
+/* =========================================================
+   4) STORED PROCEDURES
+   ========================================================= */
+
 -- Two rows are saved (the application and the local application), so they are in one transaction.
-CREATE   PROCEDURE dbo.sp_AddNewLocalDrivingLicenseApplication
+CREATE PROCEDURE dbo.sp_AddNewLocalDrivingLicenseApplication
     @ApplicantPersonID INT,
     @LicenseClassID INT,
     @CreatedByUserID INT,
@@ -657,11 +657,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   1) PEOPLE
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_AddNewPerson
+CREATE PROCEDURE dbo.sp_AddNewPerson
     @NationalNo NVARCHAR(20),
     @FirstName NVARCHAR(20),
     @SecondName NVARCHAR(20),
@@ -724,7 +720,7 @@ END;
 GO
 
 -- A renewal is a local application with the vision test only. The new license is issued after the test.
-CREATE   PROCEDURE dbo.sp_AddRenewLicenseApplication
+CREATE PROCEDURE dbo.sp_AddRenewLicenseApplication
     @LicenseID INT,
     @CreatedByUserID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -788,7 +784,7 @@ END;
 GO
 
 -- The test result is saved and the appointment is locked, in one transaction.
-CREATE   PROCEDURE dbo.sp_AddTest
+CREATE PROCEDURE dbo.sp_AddTest
     @TestAppointmentID INT,
     @TestResult BIT,
     @Grade TINYINT,
@@ -833,12 +829,8 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   5) TESTS
-   ========================================================= */
-
 -- A failed test needs a new appointment with a paid Retake Test application.
-CREATE   PROCEDURE dbo.sp_AddTestAppointment
+CREATE PROCEDURE dbo.sp_AddTestAppointment
     @LocalDrivingLicenseApplicationID INT,
     @TestTypeID INT,
     @AppointmentDate DATETIME,
@@ -912,11 +904,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   4) APPLICATIONS AND LOCAL DRIVING LICENSE APPLICATIONS
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_CancelApplication
+CREATE PROCEDURE dbo.sp_CancelApplication
     @ID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
@@ -938,7 +926,7 @@ END;
 GO
 
 -- Returns the image file name so the application can delete the image.
-CREATE   PROCEDURE dbo.sp_DeletePerson
+CREATE PROCEDURE dbo.sp_DeletePerson
     @ID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
@@ -984,11 +972,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   7) DETAINED AND INTERNATIONAL LICENSES
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_DetainLicense
+CREATE PROCEDURE dbo.sp_DetainLicense
     @LicenseID INT,
     @FineFees SMALLMONEY,
     @DetainReason NVARCHAR(500),
@@ -1014,11 +998,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   7) APPLICATION TYPES, TEST TYPES AND LICENSE CLASSES
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_GetAllApplicationTypes
+CREATE PROCEDURE dbo.sp_GetAllApplicationTypes
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
 BEGIN
@@ -1032,11 +1012,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   5) PEOPLE AND COUNTRIES
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_GetAllCountries
+CREATE PROCEDURE dbo.sp_GetAllCountries
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
 BEGIN
@@ -1163,11 +1139,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   11) LICENSES
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_GetLicenseByID
+CREATE PROCEDURE dbo.sp_GetLicenseByID
     @ID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
@@ -1248,7 +1220,7 @@ END;
 GO
 
 -- The fees and the trial of a test that is not scheduled yet.
-CREATE   PROCEDURE dbo.sp_GetNewTestAppointment
+CREATE PROCEDURE dbo.sp_GetNewTestAppointment
     @LocalDrivingLicenseApplicationID INT,
     @TestTypeID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1311,7 +1283,7 @@ END;
 GO
 
 -- Returns nothing (0 in the application) when the national number is not found.
-CREATE   PROCEDURE dbo.sp_GetPersonIDByNationalNo
+CREATE PROCEDURE dbo.sp_GetPersonIDByNationalNo
     @NationalNo NVARCHAR(20),
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
@@ -1325,7 +1297,7 @@ END;
 GO
 
 -- @ID is the PersonID.
-CREATE   PROCEDURE dbo.sp_GetPersonLicenses
+CREATE PROCEDURE dbo.sp_GetPersonLicenses
     @ID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
@@ -1350,8 +1322,8 @@ BEGIN
 END;
 GO
 
--- A scheduled test, used to change its date or to take it (TestDetails_View was used here only).
-CREATE   PROCEDURE dbo.sp_GetTestAppointmentByID
+-- A scheduled test, used to change its date or to take it.
+CREATE PROCEDURE dbo.sp_GetTestAppointmentByID
     @ID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
 AS
@@ -1382,11 +1354,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   10) TESTS
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_GetTestAppointments
+CREATE PROCEDURE dbo.sp_GetTestAppointments
     @LocalDrivingLicenseApplicationID INT,
     @TestTypeID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1441,12 +1409,8 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   6) LICENSES
-   ========================================================= */
-
 -- Issues the license of a passed application: the first license, or the renewed one.
-CREATE   PROCEDURE dbo.sp_IssueDrivingLicense
+CREATE PROCEDURE dbo.sp_IssueDrivingLicense
     @LocalDrivingLicenseApplicationID INT,
     @Notes NVARCHAR(500),
     @CreatedByUserID INT,
@@ -1525,7 +1489,7 @@ END;
 GO
 
 -- Only for an active Class 3 license. An active international license is cancelled and kept in the history.
-CREATE   PROCEDURE dbo.sp_IssueInternationalLicense
+CREATE PROCEDURE dbo.sp_IssueInternationalLicense
     @LicenseID INT,
     @CreatedByUserID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1587,11 +1551,8 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   2) USERS: @Password, @CurrentPassword and @NewPassword are SHA-256 hashes
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_Login
+-- The passwords are saved and compared as SHA-256 hashes.
+CREATE PROCEDURE dbo.sp_Login
     @UserName NVARCHAR(20),
     @Password NVARCHAR(64),
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1618,7 +1579,7 @@ END;
 GO
 
 -- The fine and the release fees are paid through a Release application.
-CREATE   PROCEDURE dbo.sp_ReleaseDetainedLicense
+CREATE PROCEDURE dbo.sp_ReleaseDetainedLicense
     @LicenseID INT,
     @CreatedByUserID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1667,7 +1628,7 @@ END;
 GO
 
 -- @ApplicationTypeID: 3 = lost, 4 = damaged. The new license keeps the old expiration date.
-CREATE   PROCEDURE dbo.sp_ReplaceLicense
+CREATE PROCEDURE dbo.sp_ReplaceLicense
     @LicenseID INT,
     @ApplicationTypeID INT,
     @CreatedByUserID INT,
@@ -1722,11 +1683,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   8) APPLICATIONS
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_SearchApplications
+CREATE PROCEDURE dbo.sp_SearchApplications
     @FilterBy NVARCHAR(30),
     @SearchValue NVARCHAR(100),
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1761,11 +1718,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   12) DETAINED LICENSES
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_SearchDetainedLicenses
+CREATE PROCEDURE dbo.sp_SearchDetainedLicenses
     @FilterBy NVARCHAR(30),
     @SearchValue NVARCHAR(100),
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1829,11 +1782,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   13) INTERNATIONAL LICENSES AND DRIVERS
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_SearchInternationalLicenses
+CREATE PROCEDURE dbo.sp_SearchInternationalLicenses
     @FilterBy NVARCHAR(30),
     @SearchValue NVARCHAR(100),
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1866,11 +1815,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   9) LOCAL DRIVING LICENSE APPLICATIONS
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_SearchLocalDrivingLicenseApplications
+CREATE PROCEDURE dbo.sp_SearchLocalDrivingLicenseApplications
     @FilterBy NVARCHAR(30),
     @SearchValue NVARCHAR(100),
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -1970,11 +1915,7 @@ BEGIN
 END;
 GO
 
-/* =========================================================
-   3) APPLICATION TYPES, TEST TYPES AND LICENSE CLASSES
-   ========================================================= */
-
-CREATE   PROCEDURE dbo.sp_UpdateApplicationType
+CREATE PROCEDURE dbo.sp_UpdateApplicationType
     @ApplicationTypeID INT,
     @ApplicationTypeTitle NVARCHAR(150),
     @ApplicationFees SMALLMONEY,
@@ -1995,7 +1936,7 @@ END;
 GO
 
 -- The classes are fixed, only the age, the validity and the fees can change.
-CREATE   PROCEDURE dbo.sp_UpdateLicenseClass
+CREATE PROCEDURE dbo.sp_UpdateLicenseClass
     @LicenseClassID INT,
     @MinimumAllowedAge TINYINT,
     @DefaultValidityLength TINYINT,
@@ -2016,7 +1957,7 @@ END;
 GO
 
 -- Only the license class of a New application can change.
-CREATE   PROCEDURE dbo.sp_UpdateLocalDrivingLicenseApplication
+CREATE PROCEDURE dbo.sp_UpdateLocalDrivingLicenseApplication
     @LocalDrivingLicenseApplicationID INT,
     @LicenseClassID INT,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -2122,7 +2063,7 @@ END;
 GO
 
 -- The test types are fixed, only the fees can change.
-CREATE   PROCEDURE dbo.sp_UpdateTestType
+CREATE PROCEDURE dbo.sp_UpdateTestType
     @TestTypeID INT,
     @TestTypeFees SMALLMONEY,
     @OutputMessage NVARCHAR(500) OUTPUT
@@ -2137,7 +2078,7 @@ END;
 GO
 
 -- The password is changed from its own screen. IsActive = 0 freezes the account.
-CREATE   PROCEDURE dbo.sp_UpdateUser
+CREATE PROCEDURE dbo.sp_UpdateUser
     @UserID INT,
     @PersonID INT,
     @UserName NVARCHAR(20),

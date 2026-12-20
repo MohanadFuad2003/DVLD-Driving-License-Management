@@ -1,11 +1,14 @@
 ﻿using DVLD_Domain.LicensesDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
 {
     public partial class ctrlLicenseCardWithFilter : UserControl
     {
+        private bool _isSearching;
+
         // Raised after every search. License is null when it was not found.
         public event EventHandler LicenseSelected;
 
@@ -19,10 +22,10 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        public void LoadLicense(int licenseID)
+        public async Task LoadLicenseAsync(int licenseID)
         {
             txtLicenseID.Text = licenseID.ToString();
-            FindLicense();
+            await FindLicenseAsync();
         }
 
         // The license of a finished service cannot be changed.
@@ -31,25 +34,32 @@ namespace WindowsForms_DVLD
             gbFilter.Enabled = false;
         }
 
-        private void FindLicense()
+        private async Task FindLicenseAsync()
         {
+            if (_isSearching)
+                return;
+
             int.TryParse(txtLicenseID.Text.Trim(), out int licenseID);
-            ctrlLicenseCard1.LoadLicense(licenseID);
+
+            _isSearching = true;
+            await ctrlLicenseCard1.LoadLicenseAsync(licenseID);
+            _isSearching = false;
+
             LicenseSelected?.Invoke(this, EventArgs.Empty);
         }
 
-        private void btnFind_Click(object sender, EventArgs e)
+        private async void btnFind_Click(object sender, EventArgs e)
         {
-            FindLicense();
+            await FindLicenseAsync();
         }
 
-        private void txtLicenseID_KeyDown(object sender, KeyEventArgs e)
+        private async void txtLicenseID_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode != Keys.Enter)
                 return;
 
             e.SuppressKeyPress = true;
-            FindLicense();
+            await FindLicenseAsync();
         }
     }
 }

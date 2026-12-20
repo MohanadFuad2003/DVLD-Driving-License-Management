@@ -6,6 +6,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace DVLD_DataAccsess.DataHelper
 {
@@ -22,7 +23,7 @@ namespace DVLD_DataAccsess.DataHelper
         // =========================================================
         // ExecuteList: GetAll and Search, returns the rows as a list
         // =========================================================
-        public static GenericResponse<List<T>> ExecuteList<T>(string procedureName, object parameters = null)
+        public static async Task<GenericResponse<List<T>>> ExecuteListAsync<T>(string procedureName, object parameters = null)
         {
             try
             {
@@ -30,8 +31,8 @@ namespace DVLD_DataAccsess.DataHelper
                 {
                     DynamicParameters procedureParameters = CreateParameters(parameters);
 
-                    List<T> list = connection.Query<T>(procedureName, procedureParameters,
-                        commandType: CommandType.StoredProcedure).ToList();
+                    List<T> list = (await connection.QueryAsync<T>(procedureName, procedureParameters,
+                        commandType: CommandType.StoredProcedure)).ToList();
 
                     return CreateResponse(list, procedureParameters);
                 }
@@ -45,7 +46,7 @@ namespace DVLD_DataAccsess.DataHelper
         // =========================================================
         // ExecuteSingleRow: GetByID, returns one row
         // =========================================================
-        public static GenericResponse<T> ExecuteSingleRow<T>(string procedureName, int id) where T : class
+        public static async Task<GenericResponse<T>> ExecuteSingleRowAsync<T>(string procedureName, int id) where T : class
         {
             try
             {
@@ -53,7 +54,7 @@ namespace DVLD_DataAccsess.DataHelper
                 {
                     DynamicParameters procedureParameters = CreateParameters(new { ID = id });
 
-                    T item = connection.QueryFirstOrDefault<T>(procedureName, procedureParameters,
+                    T item = await connection.QueryFirstOrDefaultAsync<T>(procedureName, procedureParameters,
                         commandType: CommandType.StoredProcedure);
 
                     GenericResponse<T> response = CreateResponse(item, procedureParameters);
@@ -73,15 +74,16 @@ namespace DVLD_DataAccsess.DataHelper
         // =========================================================
         // ExecuteScalar: Add and the services, returns one value (the new ID for example)
         // =========================================================
-        public static GenericResponse<T> ExecuteScalar<T>(string procedureName, object parameters)
+        public static async Task<GenericResponse<T>> ExecuteScalarAsync<T>(string procedureName, object parameters)
         {
             try
             {
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
-                  DynamicParameters procedureParameters = CreateParameters(parameters);
+                    DynamicParameters procedureParameters = CreateParameters(parameters);
 
-                 T value = connection.ExecuteScalar<T>(procedureName, procedureParameters,commandType: CommandType.StoredProcedure);
+                    T value = await connection.ExecuteScalarAsync<T>(procedureName, procedureParameters,
+                        commandType: CommandType.StoredProcedure);
 
                     return CreateResponse(value, procedureParameters);
                 }
@@ -95,7 +97,7 @@ namespace DVLD_DataAccsess.DataHelper
         // =========================================================
         // ExecuteNonQuery: Update, Delete and Cancel
         // =========================================================
-        public static GenericResponse<int> ExecuteNonQuery(string procedureName, object parameters)
+        public static async Task<GenericResponse<int>> ExecuteNonQueryAsync(string procedureName, object parameters)
         {
             try
             {
@@ -103,7 +105,7 @@ namespace DVLD_DataAccsess.DataHelper
                 {
                     DynamicParameters procedureParameters = CreateParameters(parameters);
 
-                    int affectedRows = connection.Execute(procedureName, procedureParameters,
+                    int affectedRows = await connection.ExecuteAsync(procedureName, procedureParameters,
                         commandType: CommandType.StoredProcedure);
 
                     return CreateResponse(affectedRows, procedureParameters);

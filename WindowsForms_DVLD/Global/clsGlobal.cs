@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -45,9 +46,16 @@ namespace WindowsForms_DVLD
         }
 
         // Fills a list screen: the rows, the hidden columns, the date and money formats and the number of records.
-        public static void ShowList<T>(DataGridView grid, Label lblRecords, GenericResponse<List<T>> response,
-            params string[] hiddenColumns)
+        public static async Task ShowListAsync<T>(DataGridView grid, Label lblRecords,
+            Task<GenericResponse<List<T>>> request, params string[] hiddenColumns)
         {
+            grid.Tag = request;
+            var response = await request;
+
+            // The screen was closed or a newer search was started while waiting.
+            if (grid.IsDisposed || grid.Tag != request)
+                return;
+
             if (!IsSuccess(response))
                 return;
 

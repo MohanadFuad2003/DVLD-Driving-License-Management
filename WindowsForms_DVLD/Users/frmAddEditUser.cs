@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.BusinessUsers;
 using DVLD_Domain.UserDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -16,22 +17,24 @@ namespace WindowsForms_DVLD
             _userID = userID;
         }
 
-        private void frmAddEditUser_Load(object sender, EventArgs e)
+        private async void frmAddEditUser_Load(object sender, EventArgs e)
         {
             if (_userID == -1)
                 return;
 
-            var response = clsUsers.GetByID(_userID);
+            btnSave.Enabled = false;
+            var response = await clsUsers.GetByIDAsync(_userID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();
                 return;
             }
 
-            ctrlPersonFilter.LoadPerson(response.Data.PersonID);
+            await ctrlPersonFilter.LoadPersonAsync(response.Data.PersonID);
             txtUserName.Text = response.Data.UserName;
             chkIsActive.Checked = response.Data.IsActive;
             ShowEditMode();
+            btnSave.Enabled = true;
         }
 
         // The password is changed from its own screen.
@@ -44,7 +47,7 @@ namespace WindowsForms_DVLD
             lblConfirmPassword.Visible = txtConfirmPassword.Visible = false;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (ctrlPersonFilter.PersonID == 0)
             {
@@ -53,12 +56,12 @@ namespace WindowsForms_DVLD
             }
 
             if (_userID == -1)
-                AddUser();
+                await AddUserAsync();
             else
-                UpdateUser();
+                await UpdateUserAsync();
         }
 
-        private void AddUser()
+        private async Task AddUserAsync()
         {
             if (txtPassword.Text != txtConfirmPassword.Text)
             {
@@ -66,13 +69,15 @@ namespace WindowsForms_DVLD
                 return;
             }
 
-            var response = clsUsers.Add(new UserDTO
+            Enabled = false;
+            var response = await clsUsers.AddAsync(new UserDTO
             {
                 PersonID = ctrlPersonFilter.PersonID,
                 UserName = txtUserName.Text.Trim(),
                 Password = txtPassword.Text,
                 IsActive = chkIsActive.Checked
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;
@@ -82,9 +87,10 @@ namespace WindowsForms_DVLD
             clsGlobal.ShowMessage("User saved successfully.");
         }
 
-        private void UpdateUser()
+        private async Task UpdateUserAsync()
         {
-            var response = clsUsers.Update(new UpdateUserDTO
+            Enabled = false;
+            var response = await clsUsers.UpdateAsync(new UpdateUserDTO
             {
                 UserID = _userID,
                 PersonID = ctrlPersonFilter.PersonID,
@@ -92,6 +98,7 @@ namespace WindowsForms_DVLD
                 IsActive = chkIsActive.Checked,
                 ActionByUserID = clsGlobal.CurrentUserID
             });
+            Enabled = true;
 
             if (clsGlobal.IsSuccess(response))
                 clsGlobal.ShowMessage("User saved successfully.");

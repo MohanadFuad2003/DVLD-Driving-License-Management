@@ -16,20 +16,22 @@ namespace WindowsForms_DVLD
             _localDrivingLicenseApplicationID = localDrivingLicenseApplicationID;
         }
 
-        private void frmIssueLicense_Load(object sender, EventArgs e)
+        private async void frmIssueLicense_Load(object sender, EventArgs e)
         {
-            if (!ctrlLocalApplicationInfo1.LoadApplication(_localDrivingLicenseApplicationID))
+            if (!await ctrlLocalApplicationInfo1.LoadApplicationAsync(_localDrivingLicenseApplicationID))
                 Close();
         }
 
-        private void btnIssue_Click(object sender, EventArgs e)
+        private async void btnIssue_Click(object sender, EventArgs e)
         {
-            var response = clsLicenses.Issue(new IssueLicenseDTO
+            Enabled = false;
+            var response = await clsLicenses.IssueAsync(new IssueLicenseDTO
             {
                 LocalDrivingLicenseApplicationID = _localDrivingLicenseApplicationID,
                 Notes = clsGlobal.NullIfEmpty(txtNotes.Text),
                 CreatedByUserID = clsGlobal.CurrentUserID
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

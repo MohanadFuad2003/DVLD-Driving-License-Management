@@ -48,6 +48,7 @@
             // txtUserName
             // 
             this.txtUserName.Location = new System.Drawing.Point(120, 32);
+            this.txtUserName.MaxLength = 20;
             this.txtUserName.Name = "txtUserName";
             this.txtUserName.Size = new System.Drawing.Size(200, 20);
             this.txtUserName.TabIndex = 1;

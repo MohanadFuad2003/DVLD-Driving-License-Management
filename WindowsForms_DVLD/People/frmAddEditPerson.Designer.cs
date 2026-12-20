@@ -91,6 +91,7 @@
             // txtNationalNo
             // 
             this.txtNationalNo.Location = new System.Drawing.Point(120, 52);
+            this.txtNationalNo.MaxLength = 20;
             this.txtNationalNo.Name = "txtNationalNo";
             this.txtNationalNo.Size = new System.Drawing.Size(300, 20);
             this.txtNationalNo.TabIndex = 3;
@@ -107,6 +108,7 @@
             // txtFirstName
             // 
             this.txtFirstName.Location = new System.Drawing.Point(120, 82);
+            this.txtFirstName.MaxLength = 20;
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.Size = new System.Drawing.Size(300, 20);
             this.txtFirstName.TabIndex = 5;
@@ -123,6 +125,7 @@
             // txtSecondName
             // 
             this.txtSecondName.Location = new System.Drawing.Point(120, 112);
+            this.txtSecondName.MaxLength = 20;
             this.txtSecondName.Name = "txtSecondName";
             this.txtSecondName.Size = new System.Drawing.Size(300, 20);
             this.txtSecondName.TabIndex = 7;
@@ -139,6 +142,7 @@
             // txtThirdName
             // 
             this.txtThirdName.Location = new System.Drawing.Point(120, 142);
+            this.txtThirdName.MaxLength = 20;
             this.txtThirdName.Name = "txtThirdName";
             this.txtThirdName.Size = new System.Drawing.Size(300, 20);
             this.txtThirdName.TabIndex = 9;
@@ -155,6 +159,7 @@
             // txtLastName
             // 
             this.txtLastName.Location = new System.Drawing.Point(120, 172);
+            this.txtLastName.MaxLength = 20;
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(300, 20);
             this.txtLastName.TabIndex = 11;
@@ -197,6 +202,7 @@
             // txtPhone
             // 
             this.txtPhone.Location = new System.Drawing.Point(120, 262);
+            this.txtPhone.MaxLength = 20;
             this.txtPhone.Name = "txtPhone";
             this.txtPhone.Size = new System.Drawing.Size(300, 20);
             this.txtPhone.TabIndex = 16;
@@ -213,6 +219,7 @@
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(120, 292);
+            this.txtEmail.MaxLength = 50;
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(300, 20);
             this.txtEmail.TabIndex = 18;
@@ -249,6 +256,7 @@
             this.txtAddress.Multiline = true;
             this.txtAddress.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtAddress.Location = new System.Drawing.Point(120, 352);
+            this.txtAddress.MaxLength = 500;
             this.txtAddress.Name = "txtAddress";
             this.txtAddress.Size = new System.Drawing.Size(300, 50);
             this.txtAddress.TabIndex = 22;

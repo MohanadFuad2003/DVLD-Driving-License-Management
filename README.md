@@ -85,7 +85,7 @@ Each layer has one job:
 - **Language:** C#
 - **UI:** Windows Forms (.NET Framework 4.8)
 - **Database:** SQL Server (LocalDB) with stored procedures
-- **Data access:** Dapper
+- **Data access:** Dapper, with async calls so the screens stay responsive
 - **Security:** passwords are saved as SHA-256 hashes, and every query uses parameters
 - **Tools:** Visual Studio, SQL Server Management Studio
 

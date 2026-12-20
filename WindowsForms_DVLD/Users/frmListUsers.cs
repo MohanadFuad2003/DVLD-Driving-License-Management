@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.BusinessUsers;
 using DVLD_Domain.UserDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -24,20 +25,20 @@ namespace WindowsForms_DVLD
             ctrlFilter.SetFilters("User ID", "Person ID", "Full Name", "User Name", "Is Active");
         }
 
-        private void LoadUsers()
+        private async Task LoadUsersAsync()
         {
-            clsGlobal.ShowList(dgvUsers, lblRecords, clsUsers.Search(ctrlFilter.GetSearch()));
+            await clsGlobal.ShowListAsync(dgvUsers, lblRecords, clsUsers.SearchAsync(ctrlFilter.GetSearch()));
         }
 
-        private void ctrlFilter_Search(object sender, EventArgs e)
+        private async void ctrlFilter_Search(object sender, EventArgs e)
         {
-            LoadUsers();
+            await LoadUsersAsync();
         }
 
-        private void btnAddUser_Click(object sender, EventArgs e)
+        private async void btnAddUser_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmAddEditUser(-1));
-            LoadUsers();
+            await LoadUsersAsync();
         }
 
         private void tsmShowDetails_Click(object sender, EventArgs e)
@@ -46,27 +47,27 @@ namespace WindowsForms_DVLD
                 clsGlobal.OpenDialog(new frmShowUserDetails(SelectedUser.UserID));
         }
 
-        private void tsmEdit_Click(object sender, EventArgs e)
+        private async void tsmEdit_Click(object sender, EventArgs e)
         {
             if (SelectedUser == null)
                 return;
 
             clsGlobal.OpenDialog(new frmAddEditUser(SelectedUser.UserID));
-            LoadUsers();
+            await LoadUsersAsync();
         }
 
-        private void tsmDelete_Click(object sender, EventArgs e)
+        private async void tsmDelete_Click(object sender, EventArgs e)
         {
             UserListDTO user = SelectedUser;
             if (user == null || !clsGlobal.Confirm("Delete user [" + user.UserName + "]?"))
                 return;
 
-            var response = clsUsers.Delete(user.UserID, clsGlobal.CurrentUserID);
+            var response = await clsUsers.DeleteAsync(user.UserID, clsGlobal.CurrentUserID);
             if (!clsGlobal.IsSuccess(response))
                 return;
 
             clsGlobal.ShowMessage("User deleted successfully.");
-            LoadUsers();
+            await LoadUsersAsync();
         }
     }
 }

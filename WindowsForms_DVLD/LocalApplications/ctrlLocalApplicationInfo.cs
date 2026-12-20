@@ -1,5 +1,6 @@
 ﻿using DVLD_Business.BusinessLocalDrivingLicenseApplications;
 using DVLD_Domain.LocalDrivingLicenseApplicationsDTO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -15,9 +16,9 @@ namespace WindowsForms_DVLD
             lnkShowLicense.Enabled = false;
         }
 
-        public bool LoadApplication(int localDrivingLicenseApplicationID)
+        public async Task<bool> LoadApplicationAsync(int localDrivingLicenseApplicationID)
         {
-            var response = clsLocalDrivingLicenseApplications.GetByID(localDrivingLicenseApplicationID);
+            var response = await clsLocalDrivingLicenseApplications.GetByIDAsync(localDrivingLicenseApplicationID);
             if (!clsGlobal.IsSuccess(response))
                 return false;
 
@@ -26,7 +27,7 @@ namespace WindowsForms_DVLD
             lblClassName.Text = Application.ClassName;
             lblPassedTests.Text = Application.PassedTestCount + " / " + Application.RequiredTestCount;
             lnkShowLicense.Enabled = Application.LicenseID.HasValue;
-            return ctrlApplicationInfo1.LoadApplication(Application.ApplicationID);
+            return await ctrlApplicationInfo1.LoadApplicationAsync(Application.ApplicationID);
         }
 
         private void lnkShowLicense_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

@@ -2,6 +2,7 @@
 using DVLD_Domain.DetainedLicensesDTO;
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -25,26 +26,27 @@ namespace WindowsForms_DVLD
             ctrlFilter.SetFilters("Detain ID", "License ID", "National No", "Full Name", "Is Released");
         }
 
-        private void LoadDetainedLicenses()
+        private async Task LoadDetainedLicensesAsync()
         {
-            clsGlobal.ShowList(dgvDetained, lblRecords, clsDetainedLicenses.Search(ctrlFilter.GetSearch()), "PersonID");
+            await clsGlobal.ShowListAsync(dgvDetained, lblRecords, clsDetainedLicenses.SearchAsync(ctrlFilter.GetSearch()),
+                "PersonID");
         }
 
-        private void ctrlFilter_Search(object sender, EventArgs e)
+        private async void ctrlFilter_Search(object sender, EventArgs e)
         {
-            LoadDetainedLicenses();
+            await LoadDetainedLicensesAsync();
         }
 
-        private void btnDetain_Click(object sender, EventArgs e)
+        private async void btnDetain_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmDetainLicense());
-            LoadDetainedLicenses();
+            await LoadDetainedLicensesAsync();
         }
 
-        private void btnRelease_Click(object sender, EventArgs e)
+        private async void btnRelease_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmReleaseDetainedLicense(0));
-            LoadDetainedLicenses();
+            await LoadDetainedLicensesAsync();
         }
 
         private void cmsDetained_Opening(object sender, CancelEventArgs e)
@@ -73,10 +75,10 @@ namespace WindowsForms_DVLD
             clsGlobal.OpenDialog(new frmLicenseHistory(SelectedDetain.PersonID));
         }
 
-        private void tsmRelease_Click(object sender, EventArgs e)
+        private async void tsmRelease_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmReleaseDetainedLicense(SelectedDetain.LicenseID));
-            LoadDetainedLicenses();
+            await LoadDetainedLicensesAsync();
         }
     }
 }

@@ -265,6 +265,7 @@
             this.txtNotes.Multiline = true;
             this.txtNotes.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.txtNotes.Location = new System.Drawing.Point(130, 285);
+            this.txtNotes.MaxLength = 500;
             this.txtNotes.Name = "txtNotes";
             this.txtNotes.Size = new System.Drawing.Size(318, 60);
             this.txtNotes.TabIndex = 7;

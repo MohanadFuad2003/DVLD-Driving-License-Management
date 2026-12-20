@@ -3,6 +3,7 @@ using DVLD_Domain.ApplicationsDTO;
 using DVLD_Domain.ApplicationTypesDTO;
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -26,15 +27,15 @@ namespace WindowsForms_DVLD
             ctrlFilter.SetFilters("Application ID", "National No", "Full Name", "Status");
         }
 
-        private void LoadApplications()
+        private async Task LoadApplicationsAsync()
         {
-            clsGlobal.ShowList(dgvApplications, lblRecords, clsApplications.Search(ctrlFilter.GetSearch()),
+            await clsGlobal.ShowListAsync(dgvApplications, lblRecords, clsApplications.SearchAsync(ctrlFilter.GetSearch()),
                 "ApplicationTypeID", "LocalDrivingLicenseApplicationID");
         }
 
-        private void ctrlFilter_Search(object sender, EventArgs e)
+        private async void ctrlFilter_Search(object sender, EventArgs e)
         {
-            LoadApplications();
+            await LoadApplicationsAsync();
         }
 
         private void cmsApplications_Opening(object sender, CancelEventArgs e)
@@ -56,24 +57,24 @@ namespace WindowsForms_DVLD
             clsGlobal.OpenDialog(new frmShowApplication(SelectedApplication.ApplicationID));
         }
 
-        private void tsmEditApplication_Click(object sender, EventArgs e)
+        private async void tsmEditApplication_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmAddEditLocalApplication(SelectedApplication.LocalDrivingLicenseApplicationID.Value));
-            LoadApplications();
+            await LoadApplicationsAsync();
         }
 
-        private void tsmCancelApplication_Click(object sender, EventArgs e)
+        private async void tsmCancelApplication_Click(object sender, EventArgs e)
         {
             int applicationID = SelectedApplication.ApplicationID;
             if (!clsGlobal.Confirm("Cancel application [" + applicationID + "]?"))
                 return;
 
-            var response = clsApplications.Cancel(applicationID);
+            var response = await clsApplications.CancelAsync(applicationID);
             if (!clsGlobal.IsSuccess(response))
                 return;
 
             clsGlobal.ShowMessage("Application cancelled successfully.");
-            LoadApplications();
+            await LoadApplicationsAsync();
         }
     }
 }

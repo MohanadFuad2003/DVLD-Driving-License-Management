@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.BusinessLicenseClasses;
 using DVLD_Domain.LicenseClassesDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -12,25 +13,25 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        private void frmListLicenseClasses_Load(object sender, EventArgs e)
+        private async void frmListLicenseClasses_Load(object sender, EventArgs e)
         {
             clsGlobal.SelectRowOnRightClick(dgvClasses);
-            LoadClasses();
+            await LoadClassesAsync();
         }
 
-        private void LoadClasses()
+        private async Task LoadClassesAsync()
         {
-            clsGlobal.ShowList(dgvClasses, lblRecords, clsLicenseClasses.GetAll());
+            await clsGlobal.ShowListAsync(dgvClasses, lblRecords, clsLicenseClasses.GetAllAsync());
         }
 
-        private void tsmEdit_Click(object sender, EventArgs e)
+        private async void tsmEdit_Click(object sender, EventArgs e)
         {
             var licenseClass = clsGlobal.GetSelected<LicenseClassDTO>(dgvClasses);
             if (licenseClass == null)
                 return;
 
             clsGlobal.OpenDialog(new frmEditLicenseClass(licenseClass.LicenseClassID));
-            LoadClasses();
+            await LoadClassesAsync();
         }
     }
 }

@@ -2,20 +2,21 @@
 using DVLD_Domain.Responses;
 using DVLD_Domain.TestsDTO;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessTests
 {
     public static class clsTests
     {
-        public static GenericResponse<List<TestAppointmentListDTO>> GetAppointments(TestAppointmentKeyDTO key)
+        public static async Task<GenericResponse<List<TestAppointmentListDTO>>> GetAppointmentsAsync(TestAppointmentKeyDTO key)
         {
-            return DataHelper.ExecuteList<TestAppointmentListDTO>("sp_GetTestAppointments", key);
+            return await DataHelper.ExecuteListAsync<TestAppointmentListDTO>("sp_GetTestAppointments", key);
         }
 
         // The fees and the trial of a test that is not scheduled yet.
-        public static GenericResponse<TestDetailsDTO> GetNewAppointment(TestAppointmentKeyDTO key)
+        public static async Task<GenericResponse<TestDetailsDTO>> GetNewAppointmentAsync(TestAppointmentKeyDTO key)
         {
-            var response = DataHelper.ExecuteList<TestDetailsDTO>("sp_GetNewTestAppointment", key);
+            var response = await DataHelper.ExecuteListAsync<TestDetailsDTO>("sp_GetNewTestAppointment", key);
 
             if (!response.IsSuccess)
                 return GenericResponse<TestDetailsDTO>.Fail(response.OutputMessage);
@@ -26,24 +27,24 @@ namespace DVLD_Business.BusinessTests
             return GenericResponse<TestDetailsDTO>.Success(response.Data[0]);
         }
 
-        public static GenericResponse<TestDetailsDTO> GetAppointmentByID(int testAppointmentID)
+        public static async Task<GenericResponse<TestDetailsDTO>> GetAppointmentByIDAsync(int testAppointmentID)
         {
-            return DataHelper.ExecuteSingleRow<TestDetailsDTO>("sp_GetTestAppointmentByID", testAppointmentID);
+            return await DataHelper.ExecuteSingleRowAsync<TestDetailsDTO>("sp_GetTestAppointmentByID", testAppointmentID);
         }
 
-        public static GenericResponse<int> AddAppointment(AddTestAppointmentDTO appointment)
+        public static async Task<GenericResponse<int>> AddAppointmentAsync(AddTestAppointmentDTO appointment)
         {
-            return DataHelper.ExecuteScalar<int>("sp_AddTestAppointment", appointment);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_AddTestAppointment", appointment);
         }
 
-        public static GenericResponse<int> UpdateAppointment(UpdateTestAppointmentDTO appointment)
+        public static async Task<GenericResponse<int>> UpdateAppointmentAsync(UpdateTestAppointmentDTO appointment)
         {
-            return DataHelper.ExecuteNonQuery("sp_UpdateTestAppointment", appointment);
+            return await DataHelper.ExecuteNonQueryAsync("sp_UpdateTestAppointment", appointment);
         }
 
-        public static GenericResponse<int> AddTest(AddTestDTO test)
+        public static async Task<GenericResponse<int>> AddTestAsync(AddTestDTO test)
         {
-            return DataHelper.ExecuteScalar<int>("sp_AddTest", test);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_AddTest", test);
         }
     }
 }

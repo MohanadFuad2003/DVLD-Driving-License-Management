@@ -143,6 +143,7 @@
             // txtReason
             // 
             this.txtReason.Location = new System.Drawing.Point(140, 103);
+            this.txtReason.MaxLength = 500;
             this.txtReason.Name = "txtReason";
             this.txtReason.Size = new System.Drawing.Size(600, 20);
             this.txtReason.TabIndex = 7;

@@ -4,6 +4,7 @@ using DVLD_Domain.TestsDTO;
 using DVLD_Domain.TestTypesDTO;
 using System;
 using System.ComponentModel;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -26,33 +27,33 @@ namespace WindowsForms_DVLD
             get { return clsGlobal.GetSelected<TestAppointmentListDTO>(dgvAppointments); }
         }
 
-        private void frmTestAppointments_Load(object sender, EventArgs e)
+        private async void frmTestAppointments_Load(object sender, EventArgs e)
         {
             clsGlobal.SelectRowOnRightClick(dgvAppointments);
 
-            var testType = clsTestTypes.GetByID((int)_testType);
+            var testType = await clsTestTypes.GetByIDAsync((int)_testType);
             if (clsGlobal.IsSuccess(testType))
                 Text = lblTitle.Text = testType.Data.TestTypeTitle + " Appointments";
 
-            LoadAppointments();
+            await LoadAppointmentsAsync();
         }
 
-        private void LoadAppointments()
+        private async Task LoadAppointmentsAsync()
         {
-            ctrlLocalApplicationInfo1.LoadApplication(_localDrivingLicenseApplicationID);
+            await ctrlLocalApplicationInfo1.LoadApplicationAsync(_localDrivingLicenseApplicationID);
 
             var key = new TestAppointmentKeyDTO
             {
                 LocalDrivingLicenseApplicationID = _localDrivingLicenseApplicationID,
                 TestTypeID = (int)_testType
             };
-            clsGlobal.ShowList(dgvAppointments, lblRecords, clsTests.GetAppointments(key), "IsLocked");
+            await clsGlobal.ShowListAsync(dgvAppointments, lblRecords, clsTests.GetAppointmentsAsync(key), "IsLocked");
         }
 
-        private void btnAddAppointment_Click(object sender, EventArgs e)
+        private async void btnAddAppointment_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmScheduleTest(_localDrivingLicenseApplicationID, _testType, -1));
-            LoadAppointments();
+            await LoadAppointmentsAsync();
         }
 
         // A taken test cannot be changed.
@@ -68,17 +69,17 @@ namespace WindowsForms_DVLD
             tsmTakeTest.Enabled = !SelectedAppointment.IsLocked;
         }
 
-        private void tsmEditAppointment_Click(object sender, EventArgs e)
+        private async void tsmEditAppointment_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmScheduleTest(_localDrivingLicenseApplicationID, _testType,
                 SelectedAppointment.TestAppointmentID));
-            LoadAppointments();
+            await LoadAppointmentsAsync();
         }
 
-        private void tsmTakeTest_Click(object sender, EventArgs e)
+        private async void tsmTakeTest_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmTakeTest(SelectedAppointment.TestAppointmentID));
-            LoadAppointments();
+            await LoadAppointmentsAsync();
         }
 
         private void btnClose_Click(object sender, EventArgs e)

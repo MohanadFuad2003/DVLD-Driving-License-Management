@@ -19,16 +19,16 @@ namespace WindowsForms_DVLD
             _personID = personID;
         }
 
-        private void frmLicenseHistory_Load(object sender, EventArgs e)
+        private async void frmLicenseHistory_Load(object sender, EventArgs e)
         {
             clsGlobal.SelectRowOnRightClick(dgvLocalLicenses);
             clsGlobal.SelectRowOnRightClick(dgvInternationalLicenses);
 
-            ctrlPersonDetails1.LoadPerson(_personID);
-            clsGlobal.ShowList(dgvLocalLicenses, null, clsLicenses.GetPersonLicenses(_personID));
+            await ctrlPersonDetails1.LoadPersonAsync(_personID);
+            await clsGlobal.ShowListAsync(dgvLocalLicenses, null, clsLicenses.GetPersonLicensesAsync(_personID));
 
             var search = new clsGenericSearch { FilterBy = "Person ID", SearchValue = _personID.ToString() };
-            clsGlobal.ShowList(dgvInternationalLicenses, null, clsInternationalLicenses.Search(search),
+            await clsGlobal.ShowListAsync(dgvInternationalLicenses, null, clsInternationalLicenses.SearchAsync(search),
                 "NationalNo", "FullName", "PersonID");
         }
 

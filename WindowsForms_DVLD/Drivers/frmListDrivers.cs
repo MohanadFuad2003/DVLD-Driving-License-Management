@@ -23,9 +23,9 @@ namespace WindowsForms_DVLD
             ctrlFilter.SetFilters("Driver ID", "Person ID", "National No", "Full Name");
         }
 
-        private void ctrlFilter_Search(object sender, EventArgs e)
+        private async void ctrlFilter_Search(object sender, EventArgs e)
         {
-            clsGlobal.ShowList(dgvDrivers, lblRecords, clsDrivers.Search(ctrlFilter.GetSearch()));
+            await clsGlobal.ShowListAsync(dgvDrivers, lblRecords, clsDrivers.SearchAsync(ctrlFilter.GetSearch()));
         }
 
         private void tsmShowPerson_Click(object sender, EventArgs e)

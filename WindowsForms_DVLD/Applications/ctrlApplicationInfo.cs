@@ -1,5 +1,6 @@
 ﻿using DVLD_Business.BusinessApplications;
 using DVLD_Domain.ApplicationsDTO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -13,9 +14,9 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        public bool LoadApplication(int applicationID)
+        public async Task<bool> LoadApplicationAsync(int applicationID)
         {
-            var response = clsApplications.GetByID(applicationID);
+            var response = await clsApplications.GetByIDAsync(applicationID);
             if (!clsGlobal.IsSuccess(response))
                 return false;
 

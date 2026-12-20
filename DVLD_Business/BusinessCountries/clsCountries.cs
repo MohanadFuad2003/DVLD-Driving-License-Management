@@ -2,14 +2,15 @@
 using DVLD_Domain.CountryDTOs;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessCountries
 {
     public static class clsCountries
     {
-        public static GenericResponse<List<CountryListDTO>> GetAll()
+        public static async Task<GenericResponse<List<CountryListDTO>>> GetAllAsync()
         {
-            return DataHelper.ExecuteList<CountryListDTO>("sp_GetAllCountries");
+            return await DataHelper.ExecuteListAsync<CountryListDTO>("sp_GetAllCountries");
         }
     }
 }

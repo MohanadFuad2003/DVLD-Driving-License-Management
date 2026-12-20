@@ -3,6 +3,7 @@ using DVLD_Business.BusinessPeople;
 using DVLD_Domain.PeopleDTO;
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -24,12 +25,14 @@ namespace WindowsForms_DVLD
             _personID = personID;
         }
 
-        private void frmAddEditPerson_Load(object sender, EventArgs e)
+        private async void frmAddEditPerson_Load(object sender, EventArgs e)
         {
+            btnSave.Enabled = false;
+
             dtpDateOfBirth.MaxDate = DateTime.Today.AddYears(-18);
             dtpDateOfBirth.Value = dtpDateOfBirth.MaxDate;
 
-            var countries = clsCountries.GetAll();
+            var countries = await clsCountries.GetAllAsync();
             if (!clsGlobal.IsSuccess(countries))
                 return;
 
@@ -39,12 +42,14 @@ namespace WindowsForms_DVLD
             cmbCountry.Text = "Jordan";
 
             if (_personID != -1)
-                LoadPerson();
+                await LoadPersonAsync();
+
+            btnSave.Enabled = true;
         }
 
-        private void LoadPerson()
+        private async Task LoadPersonAsync()
         {
-            var response = clsPeople.GetByID(_personID);
+            var response = await clsPeople.GetByIDAsync(_personID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();
@@ -129,7 +134,7 @@ namespace WindowsForms_DVLD
             person.ImagePath = imageName;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             // The picture shows the saved image, a newly chosen image, or the default image (no location).
             string imageLocation = picPerson.ImageLocation;
@@ -157,7 +162,10 @@ namespace WindowsForms_DVLD
                 var person = new PersonDTO();
                 FillPerson(person, imageName);
 
-                var response = clsPeople.Add(person);
+                Enabled = false;
+                var response = await clsPeople.AddAsync(person);
+                Enabled = true;
+
                 saved = clsGlobal.IsSuccess(response);
                 if (saved)
                     _personID = response.Data;
@@ -166,7 +174,12 @@ namespace WindowsForms_DVLD
             {
                 var person = new UpdatePersonDTO { PersonID = _personID };
                 FillPerson(person, imageName);
-                saved = clsGlobal.IsSuccess(clsPeople.Update(person));
+
+                Enabled = false;
+                var response = await clsPeople.UpdateAsync(person);
+                Enabled = true;
+
+                saved = clsGlobal.IsSuccess(response);
             }
 
             if (!saved)

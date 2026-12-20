@@ -12,11 +12,14 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
+        private async void btnLogin_Click(object sender, EventArgs e)
         {
             var login = new LoginDTO(txtUserName.Text.Trim(), txtPassword.Text);
 
-            var response = clsUsers.Login(login);
+            Enabled = false;
+            var response = await clsUsers.LoginAsync(login);
+            Enabled = true;
+
             if (!clsGlobal.IsSuccess(response))
                 return;
 

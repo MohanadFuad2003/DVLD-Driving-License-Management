@@ -17,9 +17,11 @@ namespace WindowsForms_DVLD
             _testAppointmentID = testAppointmentID;
         }
 
-        private void frmTakeTest_Load(object sender, EventArgs e)
+        private async void frmTakeTest_Load(object sender, EventArgs e)
         {
-            var response = clsTests.GetAppointmentByID(_testAppointmentID);
+            btnSave.Enabled = false;
+
+            var response = await clsTests.GetAppointmentByIDAsync(_testAppointmentID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();
@@ -38,14 +40,17 @@ namespace WindowsForms_DVLD
             // The theory test result is saved with its grade out of 100.
             _isTheoryTest = test.TestTypeID == (int)enTestType.Theory;
             lblGrade.Visible = nudGrade.Visible = _isTheoryTest;
+
+            btnSave.Enabled = true;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (!clsGlobal.Confirm("The result cannot be changed after saving. Save the result?"))
                 return;
 
-            var response = clsTests.AddTest(new AddTestDTO
+            Enabled = false;
+            var response = await clsTests.AddTestAsync(new AddTestDTO
             {
                 TestAppointmentID = _testAppointmentID,
                 TestResult = rbPass.Checked,
@@ -53,6 +58,7 @@ namespace WindowsForms_DVLD
                 Notes = clsGlobal.NullIfEmpty(txtNotes.Text),
                 CreatedByUserID = clsGlobal.CurrentUserID
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

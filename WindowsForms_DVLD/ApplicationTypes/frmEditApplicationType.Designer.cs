@@ -72,6 +72,7 @@
             // txtTitle
             // 
             this.txtTitle.Location = new System.Drawing.Point(140, 47);
+            this.txtTitle.MaxLength = 150;
             this.txtTitle.Name = "txtTitle";
             this.txtTitle.Size = new System.Drawing.Size(270, 20);
             this.txtTitle.TabIndex = 3;

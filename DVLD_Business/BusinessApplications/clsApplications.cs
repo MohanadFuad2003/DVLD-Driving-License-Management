@@ -3,24 +3,25 @@ using DVLD_Domain.ApplicationsDTO;
 using DVLD_Domain.GenericSearch;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessApplications
 {
     public static class clsApplications
     {
-        public static GenericResponse<List<ApplicationListDTO>> Search(clsGenericSearch search)
+        public static async Task<GenericResponse<List<ApplicationListDTO>>> SearchAsync(clsGenericSearch search)
         {
-            return DataHelper.ExecuteList<ApplicationListDTO>("sp_SearchApplications", search);
+            return await DataHelper.ExecuteListAsync<ApplicationListDTO>("sp_SearchApplications", search);
         }
 
-        public static GenericResponse<ApplicationDetailsDTO> GetByID(int applicationID)
+        public static async Task<GenericResponse<ApplicationDetailsDTO>> GetByIDAsync(int applicationID)
         {
-            return DataHelper.ExecuteSingleRow<ApplicationDetailsDTO>("sp_GetApplicationByID", applicationID);
+            return await DataHelper.ExecuteSingleRowAsync<ApplicationDetailsDTO>("sp_GetApplicationByID", applicationID);
         }
 
-        public static GenericResponse<int> Cancel(int applicationID)
+        public static async Task<GenericResponse<int>> CancelAsync(int applicationID)
         {
-            return DataHelper.ExecuteNonQuery("sp_CancelApplication", new { ID = applicationID });
+            return await DataHelper.ExecuteNonQueryAsync("sp_CancelApplication", new { ID = applicationID });
         }
     }
 }

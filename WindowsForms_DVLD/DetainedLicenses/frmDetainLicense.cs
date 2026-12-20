@@ -28,15 +28,17 @@ namespace WindowsForms_DVLD
             lblLicenseID.Text = license == null ? "N/A" : license.LicenseID.ToString();
         }
 
-        private void btnDetain_Click(object sender, EventArgs e)
+        private async void btnDetain_Click(object sender, EventArgs e)
         {
-            var response = clsDetainedLicenses.Detain(new DetainLicenseDTO
+            Enabled = false;
+            var response = await clsDetainedLicenses.DetainAsync(new DetainLicenseDTO
             {
                 LicenseID = ctrlLicenseFilter.License.LicenseID,
                 FineFees = nudFineFees.Value,
                 DetainReason = txtReason.Text.Trim(),
                 CreatedByUserID = clsGlobal.CurrentUserID
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

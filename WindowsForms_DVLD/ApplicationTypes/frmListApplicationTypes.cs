@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.BusinessApplicationTypes;
 using DVLD_Domain.ApplicationTypesDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -12,25 +13,25 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        private void frmListApplicationTypes_Load(object sender, EventArgs e)
+        private async void frmListApplicationTypes_Load(object sender, EventArgs e)
         {
             clsGlobal.SelectRowOnRightClick(dgvTypes);
-            LoadTypes();
+            await LoadTypesAsync();
         }
 
-        private void LoadTypes()
+        private async Task LoadTypesAsync()
         {
-            clsGlobal.ShowList(dgvTypes, lblRecords, clsApplicationTypes.GetAll());
+            await clsGlobal.ShowListAsync(dgvTypes, lblRecords, clsApplicationTypes.GetAllAsync());
         }
 
-        private void tsmEdit_Click(object sender, EventArgs e)
+        private async void tsmEdit_Click(object sender, EventArgs e)
         {
             var type = clsGlobal.GetSelected<ApplicationTypeDTO>(dgvTypes);
             if (type == null)
                 return;
 
             clsGlobal.OpenDialog(new frmEditApplicationType((enApplicationType)type.ApplicationTypeID));
-            LoadTypes();
+            await LoadTypesAsync();
         }
     }
 }

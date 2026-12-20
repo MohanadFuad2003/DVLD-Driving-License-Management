@@ -2,27 +2,28 @@
 using DVLD_Domain.ApplicationTypesDTO;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessApplicationTypes
 {
     public static class clsApplicationTypes
     {
-        public static GenericResponse<List<ApplicationTypeDTO>> GetAll()
+        public static async Task<GenericResponse<List<ApplicationTypeDTO>>> GetAllAsync()
         {
-            return DataHelper.ExecuteList<ApplicationTypeDTO>("sp_GetAllApplicationTypes");
+            return await DataHelper.ExecuteListAsync<ApplicationTypeDTO>("sp_GetAllApplicationTypes");
         }
 
-        public static GenericResponse<ApplicationTypeDTO> GetByID(enApplicationType type)
+        public static async Task<GenericResponse<ApplicationTypeDTO>> GetByIDAsync(enApplicationType type)
         {
-            return DataHelper.ExecuteSingleRow<ApplicationTypeDTO>("sp_GetApplicationTypeByID", (int)type);
+            return await DataHelper.ExecuteSingleRowAsync<ApplicationTypeDTO>("sp_GetApplicationTypeByID", (int)type);
         }
 
-        public static GenericResponse<int> Update(ApplicationTypeDTO type)
+        public static async Task<GenericResponse<int>> UpdateAsync(ApplicationTypeDTO type)
         {
             if (string.IsNullOrWhiteSpace(type.ApplicationTypeTitle))
                 return GenericResponse<int>.Fail("The title is required.");
 
-            return DataHelper.ExecuteNonQuery("sp_UpdateApplicationType", type);
+            return await DataHelper.ExecuteNonQueryAsync("sp_UpdateApplicationType", type);
         }
     }
 }

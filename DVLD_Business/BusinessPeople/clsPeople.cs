@@ -3,48 +3,49 @@ using DVLD_Domain.GenericSearch;
 using DVLD_Domain.PeopleDTO;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessPeople
 {
     public static class clsPeople
     {
-        public static GenericResponse<List<PersonListDTO>> Search(clsGenericSearch search)
+        public static async Task<GenericResponse<List<PersonListDTO>>> SearchAsync(clsGenericSearch search)
         {
-            return DataHelper.ExecuteList<PersonListDTO>("sp_SearchPeople", search);
+            return await DataHelper.ExecuteListAsync<PersonListDTO>("sp_SearchPeople", search);
         }
 
-        public static GenericResponse<PersonDetailsDTO> GetByID(int personID)
+        public static async Task<GenericResponse<PersonDetailsDTO>> GetByIDAsync(int personID)
         {
-            return DataHelper.ExecuteSingleRow<PersonDetailsDTO>("sp_GetPersonByID", personID);
+            return await DataHelper.ExecuteSingleRowAsync<PersonDetailsDTO>("sp_GetPersonByID", personID);
         }
 
         // Returns 0 when the national number is not found.
-        public static GenericResponse<int> GetPersonIDByNationalNo(string nationalNo)
+        public static async Task<GenericResponse<int>> GetPersonIDByNationalNoAsync(string nationalNo)
         {
-            return DataHelper.ExecuteScalar<int>("sp_GetPersonIDByNationalNo",
+            return await DataHelper.ExecuteScalarAsync<int>("sp_GetPersonIDByNationalNo",
                 new { NationalNo = nationalNo });
         }
 
-        public static GenericResponse<int> Add(PersonDTO person)
+        public static async Task<GenericResponse<int>> AddAsync(PersonDTO person)
         {
             if (!HasRequiredFields(person))
                 return GenericResponse<int>.Fail(RequiredFieldsMessage);
 
-            return DataHelper.ExecuteScalar<int>("sp_AddNewPerson", person);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_AddNewPerson", person);
         }
 
-        public static GenericResponse<int> Update(UpdatePersonDTO person)
+        public static async Task<GenericResponse<int>> UpdateAsync(UpdatePersonDTO person)
         {
             if (!HasRequiredFields(person))
                 return GenericResponse<int>.Fail(RequiredFieldsMessage);
 
-            return DataHelper.ExecuteNonQuery("sp_UpdatePerson", person);
+            return await DataHelper.ExecuteNonQueryAsync("sp_UpdatePerson", person);
         }
 
         // Returns the image file name of the deleted person, so the image can be removed.
-        public static GenericResponse<string> Delete(int personID)
+        public static async Task<GenericResponse<string>> DeleteAsync(int personID)
         {
-            return DataHelper.ExecuteScalar<string>("sp_DeletePerson", new { ID = personID });
+            return await DataHelper.ExecuteScalarAsync<string>("sp_DeletePerson", new { ID = personID });
         }
 
         private const string RequiredFieldsMessage =

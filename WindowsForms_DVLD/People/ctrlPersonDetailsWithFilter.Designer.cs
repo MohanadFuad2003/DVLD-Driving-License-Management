@@ -75,6 +75,7 @@
             // txtFindValue
             // 
             this.txtFindValue.Location = new System.Drawing.Point(215, 24);
+            this.txtFindValue.MaxLength = 20;
             this.txtFindValue.Name = "txtFindValue";
             this.txtFindValue.Size = new System.Drawing.Size(170, 20);
             this.txtFindValue.TabIndex = 2;

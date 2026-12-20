@@ -15,13 +15,13 @@ namespace WindowsForms_DVLD
             _userID = userID;
         }
 
-        private void frmChangePassword_Load(object sender, EventArgs e)
+        private async void frmChangePassword_Load(object sender, EventArgs e)
         {
-            if (!ctrlUserDetails1.LoadUser(_userID))
+            if (!await ctrlUserDetails1.LoadUserAsync(_userID))
                 Close();
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             if (txtNewPassword.Text != txtConfirmPassword.Text)
             {
@@ -29,12 +29,14 @@ namespace WindowsForms_DVLD
                 return;
             }
 
-            var response = clsUsers.ChangePassword(new ChangePasswordDTO
+            Enabled = false;
+            var response = await clsUsers.ChangePasswordAsync(new ChangePasswordDTO
             {
                 UserID = _userID,
                 CurrentPassword = txtCurrentPassword.Text,
                 NewPassword = txtNewPassword.Text
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

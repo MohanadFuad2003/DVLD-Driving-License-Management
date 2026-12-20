@@ -22,15 +22,17 @@ namespace WindowsForms_DVLD
             _testAppointmentID = testAppointmentID;
         }
 
-        private void frmScheduleTest_Load(object sender, EventArgs e)
+        private async void frmScheduleTest_Load(object sender, EventArgs e)
         {
+            btnSave.Enabled = false;
+
             GenericResponse<TestDetailsDTO> response = _testAppointmentID == -1
-                ? clsTests.GetNewAppointment(new TestAppointmentKeyDTO
+                ? await clsTests.GetNewAppointmentAsync(new TestAppointmentKeyDTO
                 {
                     LocalDrivingLicenseApplicationID = _localDrivingLicenseApplicationID,
                     TestTypeID = (int)_testType
                 })
-                : clsTests.GetAppointmentByID(_testAppointmentID);
+                : await clsTests.GetAppointmentByIDAsync(_testAppointmentID);
 
             if (!clsGlobal.IsSuccess(response))
             {
@@ -56,15 +58,19 @@ namespace WindowsForms_DVLD
 
             if (_testAppointmentID != -1)
                 Text = "Edit Test Appointment";
+
+            btnSave.Enabled = true;
+            btnSave.Focus();
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
             GenericResponse<int> response;
 
+            Enabled = false;
             if (_testAppointmentID == -1)
             {
-                response = clsTests.AddAppointment(new AddTestAppointmentDTO
+                response = await clsTests.AddAppointmentAsync(new AddTestAppointmentDTO
                 {
                     LocalDrivingLicenseApplicationID = _localDrivingLicenseApplicationID,
                     TestTypeID = (int)_testType,
@@ -74,12 +80,14 @@ namespace WindowsForms_DVLD
             }
             else
             {
-                response = clsTests.UpdateAppointment(new UpdateTestAppointmentDTO
+                response = await clsTests.UpdateAppointmentAsync(new UpdateTestAppointmentDTO
                 {
                     TestAppointmentID = _testAppointmentID,
                     AppointmentDate = dtpAppointmentDate.Value.Date
                 });
             }
+
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

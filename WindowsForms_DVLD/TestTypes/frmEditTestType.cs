@@ -16,9 +16,11 @@ namespace WindowsForms_DVLD
             _testTypeID = testTypeID;
         }
 
-        private void frmEditTestType_Load(object sender, EventArgs e)
+        private async void frmEditTestType_Load(object sender, EventArgs e)
         {
-            var response = clsTestTypes.GetByID(_testTypeID);
+            btnSave.Enabled = false;
+
+            var response = await clsTestTypes.GetByIDAsync(_testTypeID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();
@@ -29,15 +31,19 @@ namespace WindowsForms_DVLD
             lblTitle.Text = response.Data.TestTypeTitle;
             lblDescription.Text = response.Data.TestTypeDescription;
             nudFees.Value = response.Data.TestTypeFees;
+
+            btnSave.Enabled = true;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
-            var response = clsTestTypes.Update(new UpdateTestTypeDTO
+            Enabled = false;
+            var response = await clsTestTypes.UpdateAsync(new UpdateTestTypeDTO
             {
                 TestTypeID = _testTypeID,
                 TestTypeFees = nudFees.Value
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

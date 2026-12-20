@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.BusinessPeople;
 using DVLD_Domain.PeopleDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -25,53 +26,53 @@ namespace WindowsForms_DVLD
                 "Gender", "Nationality", "Phone", "Email");
         }
 
-        private void LoadPeople()
+        private async Task LoadPeopleAsync()
         {
-            clsGlobal.ShowList(dgvPeople, lblRecords, clsPeople.Search(ctrlFilter.GetSearch()));
+            await clsGlobal.ShowListAsync(dgvPeople, lblRecords, clsPeople.SearchAsync(ctrlFilter.GetSearch()));
         }
 
-        private void ctrlFilter_Search(object sender, EventArgs e)
+        private async void ctrlFilter_Search(object sender, EventArgs e)
         {
-            LoadPeople();
+            await LoadPeopleAsync();
         }
 
-        private void btnAddPerson_Click(object sender, EventArgs e)
+        private async void btnAddPerson_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmAddEditPerson(-1));
-            LoadPeople();
+            await LoadPeopleAsync();
         }
 
-        private void tsmShowDetails_Click(object sender, EventArgs e)
+        private async void tsmShowDetails_Click(object sender, EventArgs e)
         {
             if (SelectedPerson == null)
                 return;
 
             clsGlobal.OpenDialog(new frmShowPersonDetails(SelectedPerson.PersonID));
-            LoadPeople();
+            await LoadPeopleAsync();
         }
 
-        private void tsmEdit_Click(object sender, EventArgs e)
+        private async void tsmEdit_Click(object sender, EventArgs e)
         {
             if (SelectedPerson == null)
                 return;
 
             clsGlobal.OpenDialog(new frmAddEditPerson(SelectedPerson.PersonID));
-            LoadPeople();
+            await LoadPeopleAsync();
         }
 
-        private void tsmDelete_Click(object sender, EventArgs e)
+        private async void tsmDelete_Click(object sender, EventArgs e)
         {
             PersonListDTO person = SelectedPerson;
             if (person == null || !clsGlobal.Confirm("Delete person [" + person.PersonID + "]?"))
                 return;
 
-            var response = clsPeople.Delete(person.PersonID);
+            var response = await clsPeople.DeleteAsync(person.PersonID);
             if (!clsGlobal.IsSuccess(response))
                 return;
 
             clsGlobal.DeleteImage(response.Data);
             clsGlobal.ShowMessage("Person deleted successfully.");
-            LoadPeople();
+            await LoadPeopleAsync();
         }
     }
 }

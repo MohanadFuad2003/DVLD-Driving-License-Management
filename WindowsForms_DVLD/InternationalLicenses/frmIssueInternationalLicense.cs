@@ -17,18 +17,18 @@ namespace WindowsForms_DVLD
             InitializeComponent();
         }
 
-        private void frmIssueInternationalLicense_Load(object sender, EventArgs e)
+        private async void frmIssueInternationalLicense_Load(object sender, EventArgs e)
         {
-            var type = clsApplicationTypes.GetByID(enApplicationType.NewInternationalLicense);
+            btnIssue.Enabled = false;
+            lnkLicenseHistory.Enabled = false;
+            lnkShowInternationalLicense.Enabled = false;
+
+            var type = await clsApplicationTypes.GetByIDAsync(enApplicationType.NewInternationalLicense);
             if (clsGlobal.IsSuccess(type))
             {
                 lblApplicationFees.Text = type.Data.ApplicationFees.ToString("0.00");
                 lblValidity.Text = type.Data.ValidityLength.ToString();
             }
-
-            btnIssue.Enabled = false;
-            lnkLicenseHistory.Enabled = false;
-            lnkShowInternationalLicense.Enabled = false;
         }
 
         private void ctrlLicenseFilter_LicenseSelected(object sender, EventArgs e)
@@ -38,13 +38,15 @@ namespace WindowsForms_DVLD
             lblLocalLicenseID.Text = license == null ? "N/A" : license.LicenseID.ToString();
         }
 
-        private void btnIssue_Click(object sender, EventArgs e)
+        private async void btnIssue_Click(object sender, EventArgs e)
         {
-            var response = clsInternationalLicenses.Issue(new LicenseServiceDTO
+            Enabled = false;
+            var response = await clsInternationalLicenses.IssueAsync(new LicenseServiceDTO
             {
                 LicenseID = ctrlLicenseFilter.License.LicenseID,
                 CreatedByUserID = clsGlobal.CurrentUserID
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

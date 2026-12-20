@@ -3,30 +3,31 @@ using DVLD_Domain.GenericSearch;
 using DVLD_Domain.LocalDrivingLicenseApplicationsDTO;
 using DVLD_Domain.Responses;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace DVLD_Business.BusinessLocalDrivingLicenseApplications
 {
     public static class clsLocalDrivingLicenseApplications
     {
-        public static GenericResponse<List<LocalDrivingLicenseApplicationListDTO>> Search(clsGenericSearch search)
+        public static async Task<GenericResponse<List<LocalDrivingLicenseApplicationListDTO>>> SearchAsync(clsGenericSearch search)
         {
-            return DataHelper.ExecuteList<LocalDrivingLicenseApplicationListDTO>(
+            return await DataHelper.ExecuteListAsync<LocalDrivingLicenseApplicationListDTO>(
                 "sp_SearchLocalDrivingLicenseApplications", search);
         }
 
-        public static GenericResponse<LocalDrivingLicenseApplicationDetailsDTO> GetByID(int localDrivingLicenseApplicationID)
+        public static async Task<GenericResponse<LocalDrivingLicenseApplicationDetailsDTO>> GetByIDAsync(int localDrivingLicenseApplicationID)
         {
-            return DataHelper.ExecuteSingleRow<LocalDrivingLicenseApplicationDetailsDTO>("sp_GetLocalDrivingLicenseApplicationByID", localDrivingLicenseApplicationID);
+            return await DataHelper.ExecuteSingleRowAsync<LocalDrivingLicenseApplicationDetailsDTO>("sp_GetLocalDrivingLicenseApplicationByID", localDrivingLicenseApplicationID);
         }
 
-        public static GenericResponse<int> Add(AddLocalDrivingLicenseApplicationDTO application)
+        public static async Task<GenericResponse<int>> AddAsync(AddLocalDrivingLicenseApplicationDTO application)
         {
-            return DataHelper.ExecuteScalar<int>("sp_AddNewLocalDrivingLicenseApplication", application);
+            return await DataHelper.ExecuteScalarAsync<int>("sp_AddNewLocalDrivingLicenseApplication", application);
         }
 
-        public static GenericResponse<int> Update(UpdateLocalDrivingLicenseApplicationDTO application)
+        public static async Task<GenericResponse<int>> UpdateAsync(UpdateLocalDrivingLicenseApplicationDTO application)
         {
-            return DataHelper.ExecuteNonQuery("sp_UpdateLocalDrivingLicenseApplication", application);
+            return await DataHelper.ExecuteNonQueryAsync("sp_UpdateLocalDrivingLicenseApplication", application);
         }
     }
 }

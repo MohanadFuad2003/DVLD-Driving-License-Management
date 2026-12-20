@@ -1,6 +1,7 @@
 ﻿using DVLD_Business.BusinessInternationalLicenses;
 using DVLD_Domain.InternationalLicensesDTO;
 using System;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -24,20 +25,21 @@ namespace WindowsForms_DVLD
             ctrlFilter.SetFilters("International License ID", "Local License ID", "Person ID", "National No", "Is Active");
         }
 
-        private void LoadLicenses()
+        private async Task LoadLicensesAsync()
         {
-            clsGlobal.ShowList(dgvLicenses, lblRecords, clsInternationalLicenses.Search(ctrlFilter.GetSearch()), "PersonID");
+            await clsGlobal.ShowListAsync(dgvLicenses, lblRecords, clsInternationalLicenses.SearchAsync(ctrlFilter.GetSearch()),
+                "PersonID");
         }
 
-        private void ctrlFilter_Search(object sender, EventArgs e)
+        private async void ctrlFilter_Search(object sender, EventArgs e)
         {
-            LoadLicenses();
+            await LoadLicensesAsync();
         }
 
-        private void btnNew_Click(object sender, EventArgs e)
+        private async void btnNew_Click(object sender, EventArgs e)
         {
             clsGlobal.OpenDialog(new frmIssueInternationalLicense());
-            LoadLicenses();
+            await LoadLicensesAsync();
         }
 
         private void tsmShowPerson_Click(object sender, EventArgs e)

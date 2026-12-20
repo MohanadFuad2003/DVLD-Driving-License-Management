@@ -16,9 +16,11 @@ namespace WindowsForms_DVLD
             _licenseClassID = licenseClassID;
         }
 
-        private void frmEditLicenseClass_Load(object sender, EventArgs e)
+        private async void frmEditLicenseClass_Load(object sender, EventArgs e)
         {
-            var response = clsLicenseClasses.GetByID(_licenseClassID);
+            btnSave.Enabled = false;
+
+            var response = await clsLicenseClasses.GetByIDAsync(_licenseClassID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();
@@ -31,17 +33,21 @@ namespace WindowsForms_DVLD
             nudMinimumAge.Value = response.Data.MinimumAllowedAge;
             nudValidity.Value = response.Data.DefaultValidityLength;
             nudFees.Value = response.Data.ClassFees;
+
+            btnSave.Enabled = true;
         }
 
-        private void btnSave_Click(object sender, EventArgs e)
+        private async void btnSave_Click(object sender, EventArgs e)
         {
-            var response = clsLicenseClasses.Update(new UpdateLicenseClassDTO
+            Enabled = false;
+            var response = await clsLicenseClasses.UpdateAsync(new UpdateLicenseClassDTO
             {
                 LicenseClassID = _licenseClassID,
                 MinimumAllowedAge = (byte)nudMinimumAge.Value,
                 DefaultValidityLength = (byte)nudValidity.Value,
                 ClassFees = nudFees.Value
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

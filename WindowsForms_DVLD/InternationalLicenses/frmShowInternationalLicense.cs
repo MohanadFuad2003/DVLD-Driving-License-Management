@@ -15,9 +15,9 @@ namespace WindowsForms_DVLD
             _internationalLicenseID = internationalLicenseID;
         }
 
-        private void frmShowInternationalLicense_Load(object sender, EventArgs e)
+        private async void frmShowInternationalLicense_Load(object sender, EventArgs e)
         {
-            var response = clsInternationalLicenses.GetByID(_internationalLicenseID);
+            var response = await clsInternationalLicenses.GetByIDAsync(_internationalLicenseID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Close();

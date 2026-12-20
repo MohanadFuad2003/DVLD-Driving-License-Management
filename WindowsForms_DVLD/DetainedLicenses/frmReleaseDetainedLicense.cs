@@ -20,25 +20,26 @@ namespace WindowsForms_DVLD
             _licenseID = licenseID;
         }
 
-        private void frmReleaseDetainedLicense_Load(object sender, EventArgs e)
+        private async void frmReleaseDetainedLicense_Load(object sender, EventArgs e)
         {
-            var fees = clsApplicationTypes.GetByID(enApplicationType.ReleaseDetainedLicense);
-            if (clsGlobal.IsSuccess(fees))
-                _applicationFees = fees.Data.ApplicationFees;
-
-            lblApplicationFees.Text = _applicationFees.ToString("0.00");
             lblCreatedBy.Text = clsGlobal.CurrentUserName;
             btnRelease.Enabled = false;
             lnkLicenseHistory.Enabled = false;
 
+            var fees = await clsApplicationTypes.GetByIDAsync(enApplicationType.ReleaseDetainedLicense);
+            if (clsGlobal.IsSuccess(fees))
+                _applicationFees = fees.Data.ApplicationFees;
+
+            lblApplicationFees.Text = _applicationFees.ToString("0.00");
+
             if (_licenseID > 0)
             {
-                ctrlLicenseFilter.LoadLicense(_licenseID);
+                await ctrlLicenseFilter.LoadLicenseAsync(_licenseID);
                 ctrlLicenseFilter.DisableFilter();
             }
         }
 
-        private void ctrlLicenseFilter_LicenseSelected(object sender, EventArgs e)
+        private async void ctrlLicenseFilter_LicenseSelected(object sender, EventArgs e)
         {
             LicenseDetailsDTO license = ctrlLicenseFilter.License;
             lnkLicenseHistory.Enabled = license != null;
@@ -54,8 +55,8 @@ namespace WindowsForms_DVLD
                 return;
             }
 
-            var response = clsDetainedLicenses.GetByLicenseID(license.LicenseID);
-            if (!clsGlobal.IsSuccess(response))
+            var response = await clsDetainedLicenses.GetByLicenseIDAsync(license.LicenseID);
+            if (license != ctrlLicenseFilter.License || !clsGlobal.IsSuccess(response))
                 return;
 
             lblDetainID.Text = response.Data.DetainID.ToString();
@@ -66,16 +67,18 @@ namespace WindowsForms_DVLD
             btnRelease.Enabled = true;
         }
 
-        private void btnRelease_Click(object sender, EventArgs e)
+        private async void btnRelease_Click(object sender, EventArgs e)
         {
             if (!clsGlobal.Confirm("Release this license after paying " + lblTotalFees.Text + "?"))
                 return;
 
-            var response = clsDetainedLicenses.Release(new LicenseServiceDTO
+            Enabled = false;
+            var response = await clsDetainedLicenses.ReleaseAsync(new LicenseServiceDTO
             {
                 LicenseID = ctrlLicenseFilter.License.LicenseID,
                 CreatedByUserID = clsGlobal.CurrentUserID
             });
+            Enabled = true;
 
             if (!clsGlobal.IsSuccess(response))
                 return;

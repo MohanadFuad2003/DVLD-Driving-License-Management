@@ -1,5 +1,6 @@
 ﻿using DVLD_Business.BusinessPeople;
 using DVLD_Domain.PeopleDTO;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace WindowsForms_DVLD
@@ -15,9 +16,9 @@ namespace WindowsForms_DVLD
             lnkEditPerson.Enabled = false;
         }
 
-        public bool LoadPerson(int personID)
+        public async Task<bool> LoadPersonAsync(int personID)
         {
-            var response = clsPeople.GetByID(personID);
+            var response = await clsPeople.GetByIDAsync(personID);
             if (!clsGlobal.IsSuccess(response))
             {
                 Clear();
@@ -52,10 +53,10 @@ namespace WindowsForms_DVLD
             lnkEditPerson.Enabled = false;
         }
 
-        private void lnkEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        private async void lnkEditPerson_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             clsGlobal.OpenDialog(new frmAddEditPerson(PersonID));
-            LoadPerson(PersonID);
+            await LoadPersonAsync(PersonID);
         }
     }
 }

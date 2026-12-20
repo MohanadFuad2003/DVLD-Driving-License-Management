@@ -57,6 +57,7 @@
             // txtFilterValue
             // 
             this.txtFilterValue.Location = new System.Drawing.Point(230, 4);
+            this.txtFilterValue.MaxLength = 100;
             this.txtFilterValue.Name = "txtFilterValue";
             this.txtFilterValue.Size = new System.Drawing.Size(180, 20);
             this.txtFilterValue.TabIndex = 2;
