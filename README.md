@@ -84,7 +84,7 @@ Each layer has one job:
 
 - **Language:** C#
 - **UI:** Windows Forms (.NET Framework 4.8)
-- **Database:** SQL Server (LocalDB) with stored procedures
+- **Database:** SQL Server with stored procedures
 - **Data access:** Dapper, with async calls so the screens stay responsive
 - **Security:** passwords are saved as SHA-256 hashes, and every query uses parameters
 - **Tools:** Visual Studio, SQL Server Management Studio
@@ -92,10 +92,18 @@ Each layer has one job:
 ## ▶️ Getting started
 
 1. Clone the repository.
-2. Open `Database/DVLD.sql` in SQL Server Management Studio, write a password for the first user in `@AdminPassword`, then run it. It creates the `DVLD` database with its tables, procedures and starting data.
-3. The connection string in `WindowsForms_DVLD/App.config` uses `(localdb)\MSSQLLocalDB`. Change it if you use another SQL Server.
-4. Open `DVLD.slnx` in Visual Studio 2022 (17.13 or later), right-click **WindowsForms_DVLD** and choose **Set as Startup Project**, then press **F5**. Visual Studio downloads Dapper automatically.
-5. Sign in with the user name **admin** and the password you wrote in the script.
+2. Copy `Database/DVLD.bak` to the backup folder of your SQL Server, for example `C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\Backup`. In SQL Server Management Studio right-click **Databases**, choose **Restore Database**, then **Device**, select the file and press **OK**. The backup needs SQL Server 2025 or later.
+3. The backup has one user, **admin**, with no password yet. Write your own password in this line and run it:
+
+   ```sql
+   UPDATE DVLD.dbo.Users
+   SET [Password] = CONVERT(NVARCHAR(64), HASHBYTES('SHA2_256', N'WRITE_A_PASSWORD_HERE'), 2)
+   WHERE UserName = N'admin';
+   ```
+
+4. The connection string in `WindowsForms_DVLD/App.config` uses the default SQL Server on the same computer (`.`). Change it if your server has another name.
+5. Open `DVLD.slnx` in Visual Studio 2022 (17.13 or later), right-click **WindowsForms_DVLD** and choose **Set as Startup Project**, then press **F5**. Visual Studio downloads Dapper automatically.
+6. Sign in with the user name **admin** and the password you wrote.
 
 > People photos are saved in `Desktop\DVLD\PeopleImages`.
 
